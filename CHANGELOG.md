@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.98 (Dec 7, 2026)
+- NOWHERE TO GO TONIGHT (Sean): second tile on the launcher's New Security Rules screen. New app-only page app/nowhere.html (noindex, not linked from the website) from slide 10 of the 2.0 Enhanced ID Workshop deck: the four escalation steps (call the Intake Hotline, with a tap-to-call button; tell the Hotline you need to escalate; notify your DO and RLOC; wait with your client) and the Important Notes. Saved on the phone for a weak signal. Website only.
+- app/sw.js CACHE is now sepa-tools-64
+- Version number is now ?v=0.27.98 on every page and the homepage footer reads v0.27.98
+
 ## v0.27.97 (Dec 7, 2026)
 - NEW SECURITY RULES (Sean): the launcher's New Security Rules button now opens its own screen (#security, like Mass Care). First tile: Acceptable Forms of ID, a new app-only page (app/id.html, noindex, not linked from the website) built from Sean's document: Never acceptable (neighbors, friends, relatives; a landlord's verbal confirmation), First responders still on scene (physical government ID, official mail and bills, lease or property manager's list or rent receipt, online institutional ID logged in on their own device), First responders not on scene (physical government ID or an online government portal). Saved on the phone for a weak signal. Website only.
 - app/sw.js CACHE is now sepa-tools-63

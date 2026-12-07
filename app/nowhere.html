@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nowhere to Go Tonight | SEPA Tools</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ae273a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<!-- NOWHERE TO GO TONIGHT (website v0.27.98, Sean Dec 7, 2026). App-only page, reached from New Security Rules >
+     Nowhere to Go Tonight in the SEPA Tools launcher. Not linked from the public website and marked noindex.
+     Text from slide 10 of Sean's "2.0 Enhanced ID Workshop" deck: four escalation steps, then Important Notes.
+     The hotline number is a tap-to-call link (same number as the Call for Help page). -->
+<style>
+  :root { --red: #ae273a; --ink: #2a2420; --navy: #1f3556; --green: #1e8e3e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--red); color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px 8px 6px; margin-left: -6px; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .back svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .back:active { background: rgba(0,0,0,.15); }
+  h1 { margin: 6px 0 4px; font-size: 30px; letter-spacing: .02em; text-align: center; }
+  .sub { margin: 0 0 18px; text-align: center; font-size: 15.5px; line-height: 1.4; opacity: .95; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { position: relative; display: flex; gap: 14px; padding: 14px 16px; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(60, 8, 16, .35); }
+  .step + .step { margin-top: 26px; }
+  .step + .step::before { content: ""; position: absolute; left: 50%; top: -22px; width: 3px; height: 18px; margin-left: -1.5px; background: #fff; opacity: .8; }
+  .step + .step::after { content: ""; position: absolute; left: 50%; top: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; opacity: .8; }
+  .num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff; font-size: 18px; font-weight: 800; }
+  .step b { display: block; font-size: 18px; line-height: 1.25; }
+  .step p { margin: 5px 0 0; font-size: 15px; line-height: 1.4; color: #5a4f48; }
+  .call { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; min-height: 52px; border-radius: 14px; background: var(--green); color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; }
+  .call svg { width: 22px; height: 22px; fill: #fff; }
+  .call:active { transform: scale(.98); }
+  .notes { margin: 22px 0 0; padding: 16px 18px 6px; border-radius: 18px; background: var(--navy); box-shadow: 0 3px 8px rgba(20, 10, 30, .35); }
+  .notes h2 { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffc2c9; }
+  .notes ul { list-style: none; margin: 0; padding: 0; }
+  .notes li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 16px; line-height: 1.4; }
+  .notes li:first-child { border-top: 0; }
+  .notes li svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #ffd54a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .notes u { text-decoration-thickness: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
+  <h1>Nowhere to Go Tonight</h1>
+  <p class="sub">When someone has nowhere to go and needs immediate assistance, you can escalate it while still on scene:</p>
+
+  <ol class="steps">
+    <li class="step"><span class="num">1</span><div><b>Call the Intake Hotline</b>
+      <p>They are setting up verification teams that can help find missing IDs and move the case forward.</p>
+      <a class="call" href="tel:+18335833115" aria-label="Call the Intake Hotline, 833-583-3115"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>833-583-3115</a></div></li>
+    <li class="step"><span class="num">2</span><div><b>Tell the Hotline you need to escalate a case</b>
+      <p>They will redirect you to the verification teams. You will likely give them what information you have, and then the teams will call you back with their results.</p></div></li>
+    <li class="step"><span class="num">3</span><div><b>Notify your DO and RLOC</b>
+      <p>If the hotline cannot resolve the issue and the person still needs somewhere to go, RLOC will have procedures to address this.</p></div></li>
+    <li class="step"><span class="num">4</span><div><b>Wait with your client</b>
+      <p>Stay until the situation is resolved by one of the above.</p></div></li>
+  </ol>
+
+  <section class="notes">
+    <h2>Important notes</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span>If you receive a notification from "My Actions," do not confirm something there that was intentionally left blank.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span>Be sure to include the ID and process you used in the Situational Awareness notes.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><span>Do not use the small "Case Escalation" pull-down under the Situational Awareness box in RC Care. That is <u>not</u> for escalating due to client needs. It is for IT and corrections issues.</span></li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
