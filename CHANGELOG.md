@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.104 (Dec 7, 2026)
+- USING RC CARE WITH INCOMPLETE INFO (Sean): step 6 now reads "Explain how you identified the client in the Situational Awareness notes". Website only.
+- app/sw.js CACHE is now sepa-tools-70
+- Version number is now ?v=0.27.104 on every page and the homepage footer reads v0.27.104
+
 ## v0.27.103 (Dec 7, 2026)
 - ACCEPTABLE FORMS OF ID (Sean): "First responders themselves" is now the first item under First responders still on scene. Website only.
 - app/sw.js CACHE is now sepa-tools-69
