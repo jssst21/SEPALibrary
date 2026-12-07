@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.96 (Dec 7, 2026)
+- LAUNCHER LAYOUT (Sean): Upcoming Events moves to the top left. New top right button "New Security Rules" (shield icon), a placeholder with no link yet. Then RC Care, Noggin, Large Scene, Reception Center, Sandboxes, Onboarding as before. Call for Help is the wide bar across the bottom again. Website only.
+- app/sw.js CACHE is now sepa-tools-62
+- Version number is now ?v=0.27.96 on every page and the homepage footer reads v0.27.96
+
 ## v0.27.95 (Dec 7, 2026)
 - ADD AND REMOVE ANNOUNCEMENTS FROM THE APP (Sean): a small navy + at the bottom left of SEPA Tools. It asks for the HQ user name and password (the same login as the forms; a phone already logged in as HQ skips it, and it lasts 7 days), then offers Add announcement (Name of event, Link) or Remove announcement. Added ones are dated today and disappear after 30 days; the message line reads "Tap here to sign up" for Volunteer Connection links and "Tap here for details" for other links. Remove types YES in that row's Hidden column (the row stays in the Sheet); a hidden row is ignored, so the same title, or the same title with a corrected link, can be added again with no conflict. GOOGLE SCRIPT CHANGE: needs a new deployment.
 - app/sw.js CACHE is now sepa-tools-61
