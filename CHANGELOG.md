@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.101 (Dec 7, 2026)
+- ANNOUNCEMENTS SHOW THREE AT A TIME (Sean): with more than three, the opened Announcements list becomes a box showing three (and the top of the fourth) that scrolls for the rest, with the yellow "Scroll for more announcements" tag underneath, like Upcoming Events. Nothing is deleted; announcements still go after 30 days. Three or fewer look as before.
+- ADD AND REMOVE EVENTS FROM THE LAUNCHER (Sean): the + panel (HQ login) now also has Add event and Remove event, the same pattern as announcements. Add event: name, date and start/end times (the phone's own pickers; saved as "6:00-8:00 PM"), and the event's own Volunteer Connection link. Links with "readstate=" or to the whole VC calendar are refused. Remove event types YES in the Hidden column (the row stays). Events never send phone notifications. The panel heading is now "Announcements and events". GOOGLE SCRIPT CHANGE: deployed as Version 50.
+- app/sw.js CACHE is now sepa-tools-67
+- Version number is now ?v=0.27.101 on every page and the homepage footer reads v0.27.101
+
 ## v0.27.100 (Dec 7, 2026)
 - PHONE NOTIFICATIONS FOR NEW ANNOUNCEMENTS (Sean): announcements posted with the launcher's + button send a phone notification ("New announcement", the title and message) and put a number on the SEPA Tools icon. Announcements only, never Upcoming Events; rows typed straight into the Sheet never notify. Nothing is asked by itself: opening Announcements shows a box with Turn on / No thanks; No thanks leaves a small "Turn on notifications" link at the end of the list; Turn off is in the green "Notifications are on" box. iPhones need SEPA Tools added to the Home Screen first (a line says so). Tapping a notification opens the app with Announcements open (?ann=open); opening the list clears the icon number. Sent through OneSignal (free plan, account under sepalibrary@gmail.com): App ID in app/index.html (ONESIGNAL_APP_ID) and the Settings tab; REST API key only in the Settings tab. While they are blank, all of this stays hidden. GOOGLE SCRIPT CHANGE: deployed as Version 49.
 - app/sw.js loads OneSignal's worker and keeps the icon number; CACHE is now sepa-tools-66

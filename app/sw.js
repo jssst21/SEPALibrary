@@ -4,7 +4,7 @@
 // v0.27.100: OneSignal (phone notifications for new announcements) works through this same file.
 // In try/catch so the launcher still installs and works offline if OneSignal's server cannot be reached.
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
-var CACHE = 'sepa-tools-66';
+var CACHE = 'sepa-tools-67';
 var FILES = ['./', 'index.html', 'help.html', 'id.html', 'nowhere.html', 'rcincomplete.html', 'sec-img/rc-giact.png', 'sec-img/rc-no-id.png', 'sec-img/rc-token.png', 'sec-img/rc-one-confirmed.png', 'sec-img/rc-final.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'qr.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

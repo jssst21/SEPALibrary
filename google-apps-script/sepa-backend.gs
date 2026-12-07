@@ -171,7 +171,7 @@ function doGet(e) {
 // many phones checking in every few seconds the line grew past 20 s and phones saw "No connection". Requests that
 // only READ (and the regular check-ins that send nothing new) now skip the line; anything that saves still waits.
 var NO_LOCK_ACTIONS = { escGet: 1, escList: 1, recGet: 1, recList: 1, recAsks: 1, recPing: 1, evLogGet: 1, evPhotoGet: 1,
-  coOpen: 1, annAdminList: 1, askList: 1, askStatus: 1, testStatus: 1, testLog: 1, paGet: 1,
+  coOpen: 1, annAdminList: 1, evAdminList: 1, askList: 1, askStatus: 1, testStatus: 1, testLog: 1, paGet: 1,
   evPhotoAdd: 1 };     // v0.27.69: a photo upload (slow, to Drive) never holds up saving data
 function needsLock_(d) {
   if (NO_LOCK_ACTIONS[d.action]) return false;
@@ -219,6 +219,9 @@ function doPost(e) {
       annAdminList: annAdminList_,   // v0.27.95: add and remove announcements from the app (HQ login)
       annAdd: annAdd_,
       annRemove: annRemove_,
+      evAdminList: evAdminList_,   // v0.27.101: add and remove events from the app (HQ login)
+      evAdd: evAdd_,
+      evRemove: evRemove_,
       escGet: escGet_,
       escList: escList_,
       escClear: escClear_,
@@ -3547,13 +3550,64 @@ function evList_() {
     ['2026-11-21', 'DAT Response Fundamentals (in-person)', '1:00-4:00 PM', 'https://volunteerconnection.redcross.org/?nd=vms_registration_event_detail&registration_id=22589333', ''],
     ['2026-12-02', 'Disaster Supervision Fundamentals', '10:00 AM-1:00 PM', 'https://volunteerconnection.redcross.org/?nd=vms_registration_event_detail&registration_id=22586730', '']
   ]);
+  return { ok: true, items: evLive_().slice(0, 60).map(function (x) { return { d: x.d, n: x.n, t: x.t, u: x.u }; }) };
+}
+// Every event showing now (not hidden, not past), soonest first. r = its row in the tab (v0.27.101).
+function evLive_() {
   var today = today_(), out = [];
   rows_('Upcoming Events').forEach(function (r, i) {
     var name = clean_(r[1], 160), d = asDateText_(r[0]);
     if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(d) || isYes_(r[4]) || d < today) return;
     var link = clean_(r[3], 600);
-    out.push({ d: d, n: name, t: clean_(asText_(r[2]), 80), u: /^https:\/\//i.test(link) ? link : '', i: i });
+    out.push({ d: d, n: name, t: clean_(asText_(r[2]), 80), u: /^https:\/\//i.test(link) ? link : '', i: i, r: i + 2 });
   });
   out.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i; });
-  return { ok: true, items: out.slice(0, 60).map(function (x) { return { d: x.d, n: x.n, t: x.t, u: x.u }; }) };
+  return out;
+}
+
+/* ADDING AND REMOVING EVENTS FROM THE APP (website v0.27.101, Sean Dec 7, 2026)
+   The + button in the launcher, after the HQ login, offers Add event and Remove event, the same pattern as
+   announcements. Add writes a new row to the Upcoming Events tab (date, name, time as "6:00-8:00 PM", link).
+   The link must be the event's own Volunteer Connection page: links with "readstate=" (they only work for the
+   person who copied them) and the whole VC calendar are refused, because both broke before.
+   Remove types YES in that row's Hidden column (the row stays). Events never send phone notifications. */
+function evTime_(a, b) {
+  function p(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? { h: +m[1], m: m[2] } : null; }
+  function f(x, withAp) { var h = x.h % 12 || 12; return h + ':' + x.m + (withAp ? ' ' + (x.h < 12 ? 'AM' : 'PM') : ''); }
+  var s = p(a), e = p(b);
+  if (!s) return '';
+  if (!e) return f(s, true);
+  var same = (s.h < 12) === (e.h < 12);
+  return f(s, !same) + '-' + f(e, true);
+}
+function evAdminList_(d) {
+  var no = escDenied_(d); if (no) return no;
+  evList_();   // makes the tab if it is not there yet
+  return { ok: true, items: evLive_() };
+}
+function evAdd_(d) {
+  var no = escDenied_(d); if (no) return no;
+  var name = clean_(d.name, 160).replace(/\s+/g, ' '), date = clean_(d.date, 10), link = clean_(d.link, 600).replace(/\s+/g, '');
+  if (!name) return { ok: false, error: 'Please type the name of the event.' };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false, error: 'Please pick the date.' };
+  if (date < today_()) return { ok: false, error: 'That date has already passed.' };
+  if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  link = link.replace(/^http:\/\//i, 'https://');
+  if (/readstate=/i.test(link)) return { ok: false, error: 'That link only works for the person who copied it. Open the event in Volunteer Connection and copy the link of its own page (it has "registration_id" in it).' };
+  if (/volunteerconnection\.redcross\.org/i.test(link) && !/registration_id=/i.test(link)) return { ok: false, error: 'That looks like the whole Volunteer Connection calendar. Please use the event\'s own page (its link has "registration_id" in it).' };
+  if (link && !/^https:\/\/[^\s\/]+\.[^\s]+/i.test(link)) return { ok: false, error: 'That link does not look right. It should look like https://...' };
+  evList_();
+  tab_('Upcoming Events').appendRow([date, safe_(name), evTime_(d.start, d.end), link, '']);
+  return { ok: true, items: evLive_() };
+}
+function evRemove_(d) {
+  var no = escDenied_(d); if (no) return no;
+  var row = parseInt(d.row, 10), sh = tab_('Upcoming Events');
+  if (!sh || !(row >= 2) || row > sh.getLastRow()) return { ok: false, error: 'That event was not found. Please try again.', items: evLive_() };
+  var r = sh.getRange(row, 1, 1, 5).getValues()[0];
+  if (clean_(r[1], 160) !== clean_(d.name, 160) || asDateText_(r[0]) !== clean_(d.date, 10)) {
+    return { ok: false, error: 'That event was changed in the meantime. Here is the list as it is now.', items: evLive_() };
+  }
+  sh.getRange(row, 5).setValue('YES');
+  return { ok: true, items: evLive_() };
 }
