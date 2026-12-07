@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.105 (Dec 7, 2026)
+- USING RC CARE WITH INCOMPLETE INFO (Sean): the second paragraph of What happens next now starts "If you cannot confirm all elements of the identification and the client has somewhere to go, they will still be eligible for funds once the remote follow-up teams have completed the new procedures, assuming you have entered a damage assessment and completed the case." Website only.
+- app/sw.js CACHE is now sepa-tools-71
+- Version number is now ?v=0.27.105 on every page and the homepage footer reads v0.27.105
+
 ## v0.27.104 (Dec 7, 2026)
 - USING RC CARE WITH INCOMPLETE INFO (Sean): step 6 now reads "Explain how you identified the client in the Situational Awareness notes". Website only.
 - app/sw.js CACHE is now sepa-tools-70
