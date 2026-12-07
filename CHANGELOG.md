@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.110 (Dec 7, 2026)
+- LARGER TEXT ON THE SECURITY PAGES (Sean): reading text about 15% bigger on Acceptable Forms of ID, Nowhere to Go Tonight and Using RC Care with Incomplete Info (yellow box, card headings, items, notes, steps, Important Notes, What happens next). Titles unchanged. Website only.
+- app/sw.js CACHE is now sepa-tools-76
+- Version number is now ?v=0.27.110 on every page and the homepage footer reads v0.27.110
+
 ## v0.27.109 (Dec 7, 2026)
 - LAUNCHER SHOWS CHANGES RIGHT AWAY (Sean): app/sw.js now always checks the server for a newer copy of the launcher's own pages (when there is signal), instead of reusing GitHub's copy for up to 10 minutes. With no signal it still opens the saved copy. Website only.
 - app/sw.js CACHE is now sepa-tools-75
