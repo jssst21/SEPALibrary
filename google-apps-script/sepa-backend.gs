@@ -171,7 +171,7 @@ function doGet(e) {
 // many phones checking in every few seconds the line grew past 20 s and phones saw "No connection". Requests that
 // only READ (and the regular check-ins that send nothing new) now skip the line; anything that saves still waits.
 var NO_LOCK_ACTIONS = { escGet: 1, escList: 1, recGet: 1, recList: 1, recAsks: 1, recPing: 1, evLogGet: 1, evPhotoGet: 1,
-  coOpen: 1, askList: 1, askStatus: 1, testStatus: 1, testLog: 1, paGet: 1,
+  coOpen: 1, annAdminList: 1, askList: 1, askStatus: 1, testStatus: 1, testLog: 1, paGet: 1,
   evPhotoAdd: 1 };     // v0.27.69: a photo upload (slow, to Drive) never holds up saving data
 function needsLock_(d) {
   if (NO_LOCK_ACTIONS[d.action]) return false;
@@ -216,6 +216,9 @@ function doPost(e) {
       stepDown: stepDown_,
       escSync: escSync_,
       escLogin: escLogin_,
+      annAdminList: annAdminList_,   // v0.27.95: add and remove announcements from the app (HQ login)
+      annAdd: annAdd_,
+      annRemove: annRemove_,
       escGet: escGet_,
       escList: escList_,
       escClear: escClear_,
@@ -2353,20 +2356,65 @@ function annPlusDays_(d, n) {
 var ANN_HEADERS = ['Posted (date)', 'Title', 'Message (optional)', 'Link (optional, https://...)', 'Show until (date, optional)', 'Hidden (type YES)'];
 
 function annList_() {
+  var out = annLive_().map(function (a) { return { d: a.d, t: a.t, m: a.m, u: a.u }; });
+  return { ok: true, items: out.slice(0, 20) };
+}
+// Every announcement that is showing now (not hidden, not past its date), newest first. r = its row in the tab.
+function annLive_() {
   makeTab_('Announcements', ANN_HEADERS, [[today_(), 'Register for the DAT Tabletop', 'Sign up in Volunteer Connection.',
     'https://volunteerconnection.redcross.org/?nd=vms_registration_event_detail&registration_id=22380983', '', '']]);
   var today = today_(), out = [];
-  rows_('Announcements').forEach(function (r) {
+  rows_('Announcements').forEach(function (r, i) {
     var title = clean_(r[1], 120);
     if (!title || isYes_(r[5])) return;
     var until = asDateText_(r[4]);
     if (!until) until = annPlusDays_(asDateText_(r[0]), ANN_DEFAULT_DAYS);   // v0.27.88: no Show until = 30 days after Posted
     if (until && until < today) return;
     var link = clean_(r[3], 600);
-    out.push({ d: asDateText_(r[0]), t: title, m: clean_(r[2], 600), u: /^https:\/\//i.test(link) ? link : '' });
+    out.push({ r: i + 2, d: asDateText_(r[0]), t: title, m: clean_(r[2], 600), u: /^https:\/\//i.test(link) ? link : '' });
   });
-  out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
-  return { ok: true, items: out.slice(0, 20) };
+  out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : b.r - a.r; });
+  return out;
+}
+
+/* ADDING AND REMOVING ANNOUNCEMENTS FROM THE APP (website v0.27.95, Sean Dec 7, 2026)
+   The small blue + at the bottom left of the SEPA Tools app. Needs the HQ login (the same user name and
+   password as the forms, Settings tab; a phone already logged in as HQ skips the login).
+   - Add: name of event and a link. Writes a new row: Posted = today, so it disappears after 30 days like
+     any other. The Message line is filled in: "Tap here to sign up" for Volunteer Connection links (Sean's
+     wording for sign-up links), "Tap here for details" for any other link.
+   - Remove: types YES in that row's Hidden column. The row stays in the Sheet (type over the YES to bring
+     it back). A hidden row is ignored completely, so the same title, or the same title with a corrected
+     link, can be added again with no conflict: it is simply a new row.
+   - Remove checks the row still holds the same title and link, so it can never hide the wrong one if
+     someone edits the Sheet at the same moment. */
+function annAdminList_(d) {
+  var no = escDenied_(d); if (no) return no;
+  return { ok: true, items: annLive_() };
+}
+function annAdd_(d) {
+  var no = escDenied_(d); if (no) return no;
+  var title = clean_(d.title, 120).replace(/\s+/g, ' '), link = clean_(d.link, 600).replace(/\s+/g, '');
+  if (!title) return { ok: false, error: 'Please type the name of the event.' };
+  if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
+  link = link.replace(/^http:\/\//i, 'https://');
+  if (link && !/^https:\/\/[^\s\/]+\.[^\s]+/i.test(link)) return { ok: false, error: 'That link does not look right. It should look like https://...' };
+  var msg = !link ? '' : /volunteerconnection\.redcross\.org/i.test(link) ? 'Tap here to sign up' : 'Tap here for details';
+  annLive_();   // makes the tab if it is not there yet
+  tab_('Announcements').appendRow([today_(), safe_(title), msg, link, '', '']);
+  return { ok: true, items: annLive_() };
+}
+function annRemove_(d) {
+  var no = escDenied_(d); if (no) return no;
+  var row = parseInt(d.row, 10), sh = tab_('Announcements');
+  if (!sh || !(row >= 2) || row > sh.getLastRow()) return { ok: false, error: 'That announcement was not found. Please try again.', items: annLive_() };
+  var r = sh.getRange(row, 1, 1, 6).getValues()[0];
+  var rowLink = clean_(r[3], 600); if (!/^https:\/\//i.test(rowLink)) rowLink = '';   // same as annLive_ shows it
+  if (clean_(r[1], 120) !== clean_(d.title, 120) || rowLink !== clean_(d.link, 600)) {
+    return { ok: false, error: 'That announcement was changed in the meantime. Here is the list as it is now.', items: annLive_() };
+  }
+  sh.getRange(row, 6).setValue('YES');
+  return { ok: true, items: annLive_() };
 }
 
 

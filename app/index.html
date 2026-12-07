@@ -117,6 +117,34 @@
     border: 2px solid #fff; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
   .share-btn:active { background: rgba(255, 255, 255, .28); }
   .share-btn svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  /* v0.27.95 (Sean, Dec 7): ADD AND REMOVE ANNOUNCEMENTS from the app. A small navy + at the bottom left opens
+     a panel: HQ login (the same login as the forms, kept as sepaEscHQ), then Add or Remove. See sepa-backend.gs, annAdd_. */
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 70px); }
+  .adm-plus { position: fixed; left: 14px; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 8; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #fff;
+    background: linear-gradient(180deg, #33548a, #182b48); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); opacity: .85; cursor: pointer; }
+  .adm-plus svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+  .adm { position: fixed; inset: 0; z-index: 30; background: rgba(20, 10, 12, .55); display: flex; align-items: flex-end; justify-content: center; }
+  .adm[hidden] { display: none; }
+  .adm-card { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: 20px 20px 0 0;
+    padding: 20px 20px calc(env(safe-area-inset-bottom) + 26px); box-shadow: 0 -6px 20px rgba(0, 0, 0, .3); }
+  .adm-card [hidden] { display: none !important; }
+  .adm-card h2 { margin: 0 0 4px; font-size: 22px; color: var(--navy); }
+  .adm-card .lead { margin: 0 0 14px; font-size: 15px; line-height: 1.4; color: #5a4f48; }
+  .adm-card label { display: block; margin: 12px 0 6px; font-size: 14px; font-weight: 700; }
+  .adm-card input { width: 100%; padding: 12px; border: 2px solid #cfc6bf; border-radius: 10px; font: inherit; font-size: 17px; color: var(--ink); }
+  .adm-card input:focus { outline: none; border-color: var(--navy); }
+  .adm-btn { display: block; width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 12px; background: var(--navy); color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+  .adm-btn.ghost { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .adm-btn:disabled { opacity: .6; }
+  .adm-link { display: block; margin: 14px auto 0; padding: 6px 10px; border: 0; background: none; color: #7a6f68; font: inherit; font-size: 16px; cursor: pointer; }
+  .adm-hint { margin: 6px 0 0; font-size: 13px; color: #7a6f68; }
+  .adm-msg { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fdf3f4; color: var(--red-dark); font-size: 15px; }
+  .adm-msg.good { background: #e8f4ec; color: #1e6b34; }
+  .adm-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #eee3d0; }
+  .adm-row div { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 700; overflow-wrap: anywhere; }
+  .adm-row small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: #7a6f68; }
+  .adm-row button { flex: none; padding: 8px 12px; border: 2px solid var(--red); border-radius: 10px; background: #fff; color: var(--red); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .adm-none { padding: 12px 0; font-size: 15px; color: #7a6f68; }
   .sh { position: fixed; inset: 0; z-index: 10; overflow-y: auto; display: flex; flex-direction: column; align-items: center; text-align: center;
     padding: calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px); background: #fff; color: var(--ink); }
   .sh[hidden] { display: none; }
@@ -305,7 +333,41 @@
 
   <p class="foot"><a href="/index.html">SEPA Resource Library website</a></p>
 </div>
-<script src="../js/config.js?v=0.27.94"></script>
+
+  <!-- v0.27.95 (Sean, Dec 7): add and remove announcements (HQ login). Script at the end, ADD AND REMOVE ANNOUNCEMENTS. -->
+  <button class="adm-plus" id="adm-plus" type="button" aria-label="Add or remove announcements"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+  <div class="adm" id="adm" role="dialog" aria-modal="true" aria-labelledby="adm-title" hidden>
+    <div class="adm-card">
+      <h2 id="adm-title">Announcements</h2>
+      <form id="adm-login" hidden>
+        <p class="lead">Log in with the HQ user name and password.</p>
+        <label for="adm-user">User name</label><input id="adm-user" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="adm-pass">Password</label><input id="adm-pass" type="password" autocomplete="current-password">
+        <button class="adm-btn" type="submit">Log in</button>
+        <p class="adm-hint">Stays logged in on this phone for 7 days.</p>
+      </form>
+      <div id="adm-choose" hidden>
+        <p class="lead">What would you like to do?</p>
+        <button class="adm-btn" id="adm-go-add" type="button">+ Add announcement</button>
+        <button class="adm-btn ghost" id="adm-go-rem" type="button">Remove announcement</button>
+      </div>
+      <form id="adm-add" novalidate hidden>
+        <p class="lead">Shows at the top of everyone's Announcements list. Disappears by itself after 30 days.</p>
+        <label for="adm-name">Name of event</label><input id="adm-name" maxlength="120">
+        <label for="adm-url">Link (URL)</label><input id="adm-url" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://">
+        <button class="adm-btn" type="submit">Post announcement</button>
+      </form>
+      <div id="adm-rem" hidden>
+        <p class="lead">Tap Remove to take one off the app. To fix a typo, remove it and add it again.</p>
+        <div id="adm-rows"></div>
+      </div>
+      <p class="adm-msg" id="adm-msg" hidden></p>
+      <button class="adm-link" id="adm-back" type="button" hidden>Back</button>
+      <button class="adm-link" id="adm-out" type="button" hidden>Log out</button>
+      <button class="adm-link" id="adm-close" type="button">Close</button>
+    </div>
+  </div>
+<script src="../js/config.js?v=0.27.95"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -334,9 +396,10 @@
       if (open) { put('sepaAnnSeen', items.map(key)); draw(); }
     });
     items = get('sepaAnnLast', []); draw();
-    if (window.SEPA_BACKEND_URL) fetch(SEPA_BACKEND_URL + '?ann=1').then(function (r) { return r.json(); }).then(function (d) {
+    function load() { if (window.SEPA_BACKEND_URL) fetch(SEPA_BACKEND_URL + '?ann=1&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok && d.items) { items = d.items; put('sepaAnnLast', items); draw(); }
-    }).catch(function () {});
+    }).catch(function () {}); }
+    load(); window.addEventListener('sepa-ann-refresh', load);   // v0.27.95: after adding or removing one from the + panel
   })();
 </script>
 <script>
@@ -413,6 +476,89 @@
     }
     function seen() { if (location.hash === '#events' && window.SEPAEventsSeen) window.SEPAEventsSeen(); }
     window.addEventListener('hashchange', function () { show(); seen(); }); show(); seen();
+  })();
+</script>
+<script>
+  /* v0.27.95 ADD AND REMOVE ANNOUNCEMENTS (Sean, Dec 7). The + at the bottom left. Uses the HQ login of the forms
+     (token kept as sepaEscHQ, so a phone already logged in as HQ skips the login). Backend: annAdminList_, annAdd_,
+     annRemove_ in sepa-backend.gs. Remove marks the row Hidden in the Sheet; adding the same title again is a new row. */
+  (function () {
+    var URL = window.SEPA_BACKEND_URL, $ = function (id) { return document.getElementById(id); };
+    var box = $('adm'), views = ['adm-login', 'adm-choose', 'adm-add', 'adm-rem'], live = [];
+    function tok() { try { return localStorage.getItem('sepaEscHQ') || ''; } catch (e) { return ''; } }
+    function setTok(t) { try { localStorage.setItem('sepaEscHQ', t); } catch (e) {} }
+    function call(o) {
+      if (!URL) return Promise.resolve({ ok: false, error: 'Not connected.' });
+      return fetch(URL, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); })
+        .catch(function () { return { ok: false, error: 'No connection. Please try again.' }; });
+    }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function nice(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : (d || ''); }
+    function msg(t, good) { var m = $('adm-msg'); m.hidden = !t; m.textContent = t || ''; m.className = 'adm-msg' + (good ? ' good' : ''); }
+    function show(v, title) {
+      views.forEach(function (id) { $(id).hidden = id !== v; });
+      $('adm-title').textContent = title;
+      $('adm-back').hidden = !(v === 'adm-add' || v === 'adm-rem');
+      $('adm-out').hidden = v !== 'adm-choose';
+      msg('');
+    }
+    function needLogin(a) { if (a && a.login) { setTok(''); show('adm-login', 'Manage announcements'); if (a.locked) msg(a.error); return true; } return false; }
+    // After a change, the Announcements bar on this phone reloads its list.
+    function refreshBar() { try { window.dispatchEvent(new Event('sepa-ann-refresh')); } catch (e) {} }
+    function drawRows() {
+      $('adm-rows').innerHTML = live.length ? live.map(function (a, i) {
+        return '<div class="adm-row"><div>' + esc(a.t) + '<small>Posted ' + esc(nice(a.d)) + (a.u ? ' &middot; ' + esc(a.u.replace(/^https:\/\//, '').slice(0, 40)) + (a.u.length > 48 ? '...' : '') : '') + '</small></div>' +
+          '<button type="button" data-i="' + i + '">Remove</button></div>';
+      }).join('') : '<p class="adm-none">No announcements are showing right now.</p>';
+    }
+    function loadRows() {
+      $('adm-rows').innerHTML = '<p class="adm-none">Loading...</p>';
+      call({ action: 'annAdminList', token: tok() }).then(function (a) {
+        if (needLogin(a)) return;
+        if (!a.ok) { $('adm-rows').innerHTML = ''; return msg(a.error || 'Something went wrong.'); }
+        live = a.items || []; drawRows();
+      });
+    }
+    $('adm-plus').onclick = function () {
+      box.hidden = false;
+      if (tok()) show('adm-choose', 'Announcements'); else show('adm-login', 'Manage announcements');
+    };
+    $('adm-close').onclick = function () { box.hidden = true; };
+    box.addEventListener('click', function (e) { if (e.target === box) box.hidden = true; });
+    $('adm-back').onclick = function () { show('adm-choose', 'Announcements'); };
+    $('adm-out').onclick = function () { var t = tok(); setTok(''); call({ action: 'logout', token: t }); show('adm-login', 'Manage announcements'); };
+    $('adm-go-add').onclick = function () { $('adm-name').value = ''; $('adm-url').value = ''; show('adm-add', 'Add announcement'); };
+    $('adm-go-rem').onclick = function () { show('adm-rem', 'Remove announcement'); loadRows(); };
+    $('adm-login').onsubmit = function (e) {
+      e.preventDefault(); var b = this.querySelector('button'); b.disabled = true; msg('');
+      call({ action: 'escLogin', user: $('adm-user').value, password: $('adm-pass').value }).then(function (a) {
+        b.disabled = false;
+        if (a && a.ok && a.token) { setTok(a.token); $('adm-pass').value = ''; show('adm-choose', 'Announcements'); }
+        else msg((a && a.error) || 'Something went wrong.');
+      });
+    };
+    $('adm-add').onsubmit = function (e) {
+      e.preventDefault(); var b = this.querySelector('button');
+      if (!$('adm-name').value.trim()) return msg('Please type the name of the event.');
+      b.disabled = true; msg('');
+      call({ action: 'annAdd', token: tok(), title: $('adm-name').value, link: $('adm-url').value }).then(function (a) {
+        b.disabled = false;
+        if (needLogin(a)) return;
+        if (!a.ok) return msg(a.error || 'Something went wrong.');
+        $('adm-name').value = ''; $('adm-url').value = ''; msg('Posted. It is on the Announcements list now.', true); refreshBar();
+      });
+    };
+    $('adm-rows').onclick = function (e) {
+      var b = e.target.closest('button[data-i]'); if (!b) return;
+      var a = live[+b.getAttribute('data-i')]; if (!a) return;
+      b.disabled = true; b.textContent = 'Removing...';
+      call({ action: 'annRemove', token: tok(), row: a.r, title: a.t, link: a.u }).then(function (r) {
+        if (needLogin(r)) return;
+        if (r.items) { live = r.items; drawRows(); }
+        if (!r.ok) { if (!r.items) { b.disabled = false; b.textContent = 'Remove'; } return msg(r.error || 'Something went wrong.'); }
+        msg('Removed: ' + a.t, true); refreshBar();
+      });
+    };
   })();
 </script>
 </body>
