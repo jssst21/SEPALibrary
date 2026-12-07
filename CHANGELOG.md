@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.103 (Dec 7, 2026)
+- ACCEPTABLE FORMS OF ID (Sean): "First responders themselves" is now the first item under First responders still on scene. Website only.
+- app/sw.js CACHE is now sepa-tools-69
+- Version number is now ?v=0.27.103 on every page and the homepage footer reads v0.27.103
+
 ## v0.27.102 (Dec 7, 2026)
 - CALL FOR HELP IN SOLID GREEN (Sean): the wide Call for Help bar is now green with a white phone and white words, so it stands out on a scene. Website only.
 - app/sw.js CACHE is now sepa-tools-68
