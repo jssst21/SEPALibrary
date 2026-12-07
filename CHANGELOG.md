@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.97 (Dec 7, 2026)
+- NEW SECURITY RULES (Sean): the launcher's New Security Rules button now opens its own screen (#security, like Mass Care). First tile: Acceptable Forms of ID, a new app-only page (app/id.html, noindex, not linked from the website) built from Sean's document: Never acceptable (neighbors, friends, relatives; a landlord's verbal confirmation), First responders still on scene (physical government ID, official mail and bills, lease or property manager's list or rent receipt, online institutional ID logged in on their own device), First responders not on scene (physical government ID or an online government portal). Saved on the phone for a weak signal. Website only.
+- app/sw.js CACHE is now sepa-tools-63
+- Version number is now ?v=0.27.97 on every page and the homepage footer reads v0.27.97
+
 ## v0.27.96 (Dec 7, 2026)
 - LAUNCHER LAYOUT (Sean): Upcoming Events moves to the top left. New top right button "New Security Rules" (shield icon), a placeholder with no link yet. Then RC Care, Noggin, Large Scene, Reception Center, Sandboxes, Onboarding as before. Call for Help is the wide bar across the bottom again. Website only.
 - app/sw.js CACHE is now sepa-tools-62

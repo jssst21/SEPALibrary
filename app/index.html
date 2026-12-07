@@ -245,9 +245,9 @@
   <nav class="grid" id="g-main" aria-label="Tools">
     <a class="tile" href="#events"><em class="ev-count" id="ev-count" hidden></em>
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 16.5h2M11 16.5h2"/></svg><span>Upcoming Events</span></a>
-    <!-- v0.27.96 (Sean, Dec 7): Upcoming Events moved to the top left. New Security Rules (top right) is a placeholder
-         for now: no link yet; Sean is filling it in. Call for Help is the wide bar at the bottom again. -->
-    <a class="tile" id="sec-btn" aria-disabled="true">
+    <!-- v0.27.96 (Sean, Dec 7): Upcoming Events moved to the top left, New Security Rules top right (opens #security
+         since v0.27.97). Call for Help is the wide bar at the bottom again. -->
+    <a class="tile" id="sec-btn" href="#security">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.3"/></svg><span>New Security Rules</span></a>
     <a class="tile" href="https://rccare.my.site.com/RCCare/login?ec=302&amp;startURL=%2FRCCare%2Fs%2F">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span>RC Care</span></a>
@@ -300,6 +300,11 @@
     <a class="tile soon" aria-disabled="true"><em>Coming soon</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photos</span></a>
     <a class="tile soon" aria-disabled="true"><em>Coming soon</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l6 4V6L6 10H3zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Shout Outs</span></a>
     <a class="tile soon" aria-disabled="true"><em>Coming soon</em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Suggestions</span></a>
+  </nav>
+  <!-- v0.27.97 (Sean, Dec 7): New Security Rules opens its own grid (#security). More tiles to come. -->
+  <nav class="grid" id="g-sec" aria-label="New Security Rules" hidden>
+    <a class="tile" href="id.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5 16.2c.6-1.7 2-2.6 3.5-2.6s2.9.9 3.5 2.6M14.5 10h4M14.5 13.5h4"/></svg><span>Acceptable Forms of ID</span></a>
   </nav>
   <nav class="grid" id="g-mc" aria-label="Mass Care" hidden>
     <a class="tile" href="https://www.redcross.org/scia">
@@ -371,7 +376,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.96"></script>
+<script src="../js/config.js?v=0.27.97"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -469,11 +474,11 @@
 <script>
   /* v0.27.49 Mass Care and Beta Tests grids: #mass-care and #beta swap the main grid for theirs. */
   (function () {
-    var views = { '': ['g-main', ''], '#mass-care': ['g-mc', 'Mass Care', '#'], '#beta': ['g-beta', 'Beta Tests', '#mass-care'], '#sandboxes': ['g-sand', 'Sandboxes', '#'], '#events': ['g-events', 'Upcoming Events', '#'], '#community': ['g-comm', 'Community', '#'] };
+    var views = { '': ['g-main', ''], '#mass-care': ['g-mc', 'Mass Care', '#'], '#beta': ['g-beta', 'Beta Tests', '#mass-care'], '#sandboxes': ['g-sand', 'Sandboxes', '#'], '#events': ['g-events', 'Upcoming Events', '#'], '#community': ['g-comm', 'Community', '#'], '#security': ['g-sec', 'New Security Rules', '#'] };
     var ann = document.querySelector('.ann');
     function show() {
       var v = views[location.hash] || views[''];
-      ['g-main', 'g-mc', 'g-beta', 'g-sand', 'g-events', 'g-comm'].forEach(function (id) { document.getElementById(id).hidden = id !== v[0]; });
+      ['g-main', 'g-mc', 'g-beta', 'g-sand', 'g-events', 'g-comm', 'g-sec'].forEach(function (id) { document.getElementById(id).hidden = id !== v[0]; });
       var head = document.getElementById('sub-head'); head.hidden = !v[1];
       if (ann) ann.hidden = !!v[1];
       if (v[1]) { document.getElementById('sub-title').textContent = v[1]; document.getElementById('sub-back').setAttribute('href', v[2]); }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acceptable Forms of ID | SEPA Tools</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ae273a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<!-- ACCEPTABLE FORMS OF ID (website v0.27.97, Sean Dec 7, 2026). App-only page, reached from New Security Rules >
+     Acceptable Forms of ID in the SEPA Tools launcher. Not linked from the public website and marked noindex.
+     Text from Sean's "Acceptable forms of ID" document. Three cards: never acceptable (red), first responders
+     still on scene (green), first responders not on scene (navy). -->
+<style>
+  :root { --red: #ae273a; --ink: #2a2420; --navy: #1f3556; --green: #1e7b3a; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--red); color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px 8px 6px; margin-left: -6px; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .back svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .back:active { background: rgba(0,0,0,.15); }
+  h1 { margin: 6px 0 2px; font-size: 30px; letter-spacing: .02em; text-align: center; }
+  .sub { margin: 0 0 18px; text-align: center; font-size: 15px; opacity: .9; }
+  .card { margin: 0 0 16px; border-radius: 18px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 3px 8px rgba(60, 8, 16, .35); }
+  .card h2 { display: flex; align-items: center; gap: 10px; margin: 0; padding: 13px 16px; color: #fff; font-size: 19px; line-height: 1.25; }
+  .card h2 svg { flex: none; width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .card.no h2 { background: #7d1626; }
+  .card.yes h2 { background: var(--green); }
+  .card.gov h2 { background: var(--navy); }
+  .why { margin: 0; padding: 10px 16px; background: #eef6f0; color: #1d5a31; font-size: 14.5px; line-height: 1.4; }
+  .card.gov .why { background: #eef2f8; color: var(--navy); }
+  ul { list-style: none; margin: 0; padding: 4px 16px 8px; }
+  li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid #eee3d0; font-size: 16.5px; line-height: 1.35; }
+  li:first-child { border-top: 0; }
+  li > svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .no li > svg { stroke: var(--red); }
+  .yes li > svg { stroke: var(--green); }
+  .gov li > svg { stroke: var(--navy); }
+  li b { display: block; }
+  li small { display: block; margin-top: 3px; font-size: 14px; color: #6b605a; }
+  li .must { display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px; background: #fdf3f4; color: var(--red); font-size: 13px; font-weight: 700; }
+  .note { margin: 18px 0 0; font-size: 13.5px; text-align: center; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
+  <h1>Acceptable Forms of ID</h1>
+  <p class="sub">Confirming who someone is and where they live</p>
+
+  <section class="card no">
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Never acceptable</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>Neighbors, friends or relatives</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span><b>A landlord's verbal confirmation</b><small>It must be an official lease or property manager's roll.</small></span></li>
+    </ul>
+  </section>
+
+  <section class="card yes">
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.3"/></svg>First responders still on scene</h2>
+    <p class="why">These are acceptable. The theory: they cannot have been created by AI in that time frame.</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Official government ID</b><small>Driver's license, passport, etc.</small><span class="must">Physical document only, not a photo or copy</span></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Official mail, car registration, insurance card, utility bills</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Copy of a lease or official property manager's list, recent rent payment receipt</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Online institutional ID</b><small>Banks, universities, etc. Think institutions with their own cyber security, not Facebook or Instagram.</small><span class="must">They must log in on their own device</span></span></li>
+    </ul>
+  </section>
+
+  <section class="card gov">
+    <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>First responders not on scene</h2>
+    <p class="why">Only government ID is accepted.</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Physical government ID</b><small>Driver's license, passport, etc.</small></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>An online government portal</b></span></li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
