@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.107 (Dec 7, 2026)
+- ACCEPTABLE FORMS OF ID (Sean): third item under Never acceptable: "Unofficial mail, like personal letters or advertisements". Website only.
+- app/sw.js CACHE is now sepa-tools-73
+- Version number is now ?v=0.27.107 on every page and the homepage footer reads v0.27.107
+
 ## v0.27.106 (Dec 7, 2026)
 - USING RC CARE WITH INCOMPLETE INFO (Sean): the second paragraph of What happens next rewritten: somewhere safe to go but no approved ID means no funds on scene, still eligible once the remote follow-up teams finish verification; nowhere to go tonight links to the Nowhere to Go Tonight guide. Website only.
 - app/sw.js CACHE is now sepa-tools-72
