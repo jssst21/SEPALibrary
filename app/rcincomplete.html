@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Using RC Care with Incomplete Information | SEPA Tools</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ae273a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<!-- USING RC CARE WITH INCOMPLETE INFORMATION (website v0.27.99, Sean Dec 7, 2026). App-only page, reached from
+     New Security Rules in the SEPA Tools launcher. Not linked from the public website and marked noindex.
+     Text and screenshots from Sean's document "Entering information into RC Care when you have incomplete
+     identification". Screenshots are in app/sec-img/ (inside app/ so they are saved on the phone). Tap a
+     screenshot to open it full size. -->
+<style>
+  :root { --red: #ae273a; --ink: #2a2420; --navy: #1f3556; --green: #1e8e3e; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--red); color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  .back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px 8px 6px; margin-left: -6px; border-radius: 10px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+  .back svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .back:active { background: rgba(0,0,0,.15); }
+  h1 { margin: 6px 0 4px; font-size: 30px; letter-spacing: .02em; text-align: center; }
+  .sub { margin: 0 0 18px; text-align: center; font-size: 15.5px; line-height: 1.4; opacity: .95; }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step { position: relative; display: flex; gap: 14px; padding: 14px 16px; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(60, 8, 16, .35); }
+  .step + .step { margin-top: 26px; }
+  .step > div { min-width: 0; flex: 1; }
+  .step + .step::before { content: ""; position: absolute; left: 50%; top: -22px; width: 3px; height: 18px; margin-left: -1.5px; background: #fff; opacity: .8; }
+  .step + .step::after { content: ""; position: absolute; left: 50%; top: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: #fff; opacity: .8; }
+  .num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff; font-size: 18px; font-weight: 800; }
+  .step b { display: block; font-size: 18px; line-height: 1.25; }
+  .step p { margin: 5px 0 0; font-size: 15px; line-height: 1.4; color: #5a4f48; }
+  .call { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; min-height: 52px; border-radius: 14px; background: var(--green); color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; }
+  .call svg { width: 22px; height: 22px; fill: #fff; }
+  .call:active { transform: scale(.98); }
+  .notes { margin: 22px 0 0; padding: 16px 18px 6px; border-radius: 18px; background: var(--navy); box-shadow: 0 3px 8px rgba(20, 10, 30, .35); }
+  .notes h2 { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffc2c9; }
+  .notes ul { list-style: none; margin: 0; padding: 0; }
+  .notes li { display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.15); font-size: 16px; line-height: 1.4; }
+  .notes li:first-child { border-top: 0; }
+  .notes li svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: none; stroke: #ffd54a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .notes u { text-decoration-thickness: 2px; }
+  .rule { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 22px; padding: 14px 16px; border-radius: 16px; background: #ffd54a; color: #2a2420; box-shadow: 0 3px 8px rgba(60, 8, 16, .35); }
+  .rule svg { flex: none; width: 28px; height: 28px; fill: none; stroke: #2a2420; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .rule b { display: block; font-size: 18px; }
+  .rule p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+  .shot { display: block; margin-top: 10px; border: 1px solid #ddd3cc; border-radius: 10px; overflow: hidden; background: #fafafa; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .tap { display: block; margin-top: 4px; font-size: 12.5px; color: #8a7f78; text-align: right; }
+  .link { display: inline-block; margin-top: 8px; color: var(--red); font-weight: 700; font-size: 15px; }
+  .step p .link { display: inline; margin: 0; }
+  .quotes { margin: 8px 0 0; padding: 0; list-style: none; }
+  .quotes li { margin-top: 6px; padding: 8px 12px; border-left: 4px solid var(--navy); border-radius: 6px; background: #f2f4f8; font-size: 15px; line-height: 1.35; color: var(--ink); }
+  .next { margin: 22px 0 0; padding: 16px 18px; border-radius: 18px; background: var(--navy); box-shadow: 0 3px 8px rgba(20, 10, 30, .35); }
+  .next h2 { margin: 0 0 6px; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffc2c9; }
+  .next p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</a>
+  <h1>Using RC Care with Incomplete Information</h1>
+  <p class="sub">Entering a case when you cannot confirm the client's ID or address</p>
+
+  <div class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg><div>
+    <b>Always open a case</b>
+    <p>Even if you cannot find ID in the moment. The follow-up teams that help with identification cannot do anything unless a case already exists.</p></div></div>
+
+  <ol class="steps">
+    <li class="step"><span class="num">1</span><div><b>Open the case as you usually would</b>
+      <p>Even if they cannot provide any identification at all.</p></div></li>
+    <li class="step"><span class="num">2</span><div><b>Let GIACT check public records</b>
+      <p>On the last page before you confirm their address, ID and damage, a screen pops up with grayed-out boxes. This is GIACT, searching public records in the background to match the client. If it finds a match, the box gets a checkmark and you will not have to confirm that item. If it does not find a match, go on to the next page.</p>
+      <a class="shot" href="sec-img/rc-giact.png"><img src="sec-img/rc-giact.png" alt="RC Care Confirmation Info screen: ID Confirmed checked, Address and Damage Assessment not checked" loading="lazy"></a><span class="tap">Tap to enlarge</span></div></li>
+    <li class="step"><span class="num">3</span><div><b>Confirm what you can</b>
+      <p>On scene, you should always be able to confirm at least the damage. If you could not confirm the client's ID or address with any of the <a class="link" href="id.html">acceptable documents</a>, leave those on "Select an Option" without approving them, and move forward.</p>
+      <a class="shot" href="sec-img/rc-no-id.png"><img src="sec-img/rc-no-id.png" alt="Confirmations and Approvals: ID and Address left on Select an Option, Damage approved" loading="lazy"></a><span class="tap">Tap to enlarge</span>
+      <p>After you enter the second responder's token, the ID and address boxes are grayed out, but the damage can still be approved.</p>
+      <a class="shot" href="sec-img/rc-token.png"><img src="sec-img/rc-token.png" alt="After the token: ID and Address grayed out, Damage Confirmation still has Approve" loading="lazy"></a><span class="tap">Tap to enlarge</span></div></li>
+    <li class="step"><span class="num">4</span><div><b>Confirmed one but not the other?</b>
+      <p>Select the one you confirmed and move forward with the case. You are flagging for the reviewers which items they still need to help the client find.</p>
+      <a class="shot" href="sec-img/rc-one-confirmed.png"><img src="sec-img/rc-one-confirmed.png" alt="ID approved as Driver&#39;s License, Address left on Select an Option, Damage approved" loading="lazy"></a><span class="tap">Tap to enlarge</span></div></li>
+    <li class="step"><span class="num">5</span><div><b>The final screen shows $0</b>
+      <p>The client has a case number and the damage assessment is recorded, but no money is assigned yet. At the very bottom you can see what still needs confirming. Hotline teams and other divisional and national assets take it from there. You will not be able to issue cash in the moment.</p>
+      <a class="shot" href="sec-img/rc-final.png"><img src="sec-img/rc-final.png" alt="Case Information: Payment amount 0, Damage Assessment Major, Address Confirmation still needed" loading="lazy"></a><span class="tap">Tap to enlarge</span>
+      <a class="link" href="nowhere.html">Client has nowhere to go tonight? &rsaquo;</a></div></li>
+    <li class="step"><span class="num">6</span><div><b>Explain how you identified the client</b>
+      <p>In the Situational Awareness notes, write exactly how you identified the client. Examples:</p>
+      <ul class="quotes">
+        <li>Verification Method: "On-scene with client and FD"</li>
+        <li>"Mount Olive Elementary School Portal, address confirmation; FD on scene"</li>
+        <li>"Official tenant list from property management used for address confirmation"</li>
+      </ul></div></li>
+  </ol>
+
+  <section class="next">
+    <h2>What happens next</h2>
+    <p>A reviewer takes over the case. They have access to more databases than GIACT and will work with the client within 24 hours to try to verify anything the responder could not confirm on scene.</p>
+    <p>The client will not receive funds while you are on scene. But because they have a case and you recorded a damage assessment, they will still be eligible for funds once the remote follow-up teams have completed the new procedures.</p>
+  </section>
+</div>
+</body>
+</html>

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.99 (Dec 7, 2026)
+- USING RC CARE WITH INCOMPLETE INFORMATION (Sean): third tile on the launcher's New Security Rules screen. New app-only page app/rcincomplete.html (noindex, not linked from the website) from Sean's document "Entering information into RC Care when you have incomplete identification": always open a case, six steps with the five RC Care screenshots (app/sec-img/, tap to enlarge), Situational Awareness note examples, and what happens next. Links to the Acceptable Forms of ID and Nowhere to Go Tonight pages. Saved on the phone for a weak signal. Website only.
+- app/sw.js CACHE is now sepa-tools-65
+- Version number is now ?v=0.27.99 on every page and the homepage footer reads v0.27.99
+
 ## v0.27.98 (Dec 7, 2026)
 - NOWHERE TO GO TONIGHT (Sean): second tile on the launcher's New Security Rules screen. New app-only page app/nowhere.html (noindex, not linked from the website) from slide 10 of the 2.0 Enhanced ID Workshop deck: the four escalation steps (call the Intake Hotline, with a tap-to-call button; tell the Hotline you need to escalate; notify your DO and RLOC; wait with your client) and the Important Notes. Saved on the phone for a weak signal. Website only.
 - app/sw.js CACHE is now sepa-tools-64
