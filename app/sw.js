@@ -4,7 +4,7 @@
 // v0.27.100: OneSignal (phone notifications for new announcements) works through this same file.
 // In try/catch so the launcher still installs and works offline if OneSignal's server cannot be reached.
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
-var CACHE = 'sepa-tools-74';
+var CACHE = 'sepa-tools-75';
 var FILES = ['./', 'index.html', 'help.html', 'id.html', 'nowhere.html', 'rcincomplete.html', 'sec-img/rc-giact.png', 'sec-img/rc-no-id.png', 'sec-img/rc-token.png', 'sec-img/rc-one-confirmed.png', 'sec-img/rc-final.png', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'qr.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -18,7 +18,10 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.indexOf('/app/') !== 0) return;
-  e.respondWith(fetch(e.request).then(function (r) {
+  // v0.27.109 (Sean, Dec 7): cache 'no-cache' = always ask the server whether the page changed (a quick check), so
+  // a push shows on phones right away instead of after GitHub's 10-minute cache. No signal: the saved copy, as before.
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (r) {
+    if (r.redirected) return Response.redirect(r.url, 302);   // a followed redirect cannot be handed to a page load
     var copy = r.clone();
     caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
     return r;

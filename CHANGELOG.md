@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.109 (Dec 7, 2026)
+- LAUNCHER SHOWS CHANGES RIGHT AWAY (Sean): app/sw.js now always checks the server for a newer copy of the launcher's own pages (when there is signal), instead of reusing GitHub's copy for up to 10 minutes. With no signal it still opens the saved copy. Website only.
+- app/sw.js CACHE is now sepa-tools-75
+- Version number is now ?v=0.27.109 on every page and the homepage footer reads v0.27.109
+
 ## v0.27.108 (Dec 7, 2026)
 - NEW SECURITY RULES (Sean): the yellow "Always open a case" box from Using RC Care with Incomplete Info now also sits at the top of Acceptable Forms of ID and Nowhere to Go Tonight. Website only.
 - app/sw.js CACHE is now sepa-tools-74
