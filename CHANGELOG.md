@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.112 (Dec 7, 2026)
+- ACCEPTABLE FORMS OF ID (Sean): the red note under Online institutional ID now reads "They must log in on their own device, and you must observe them doing so". Website only.
+- app/sw.js CACHE is now sepa-tools-78
+- Version number is now ?v=0.27.112 on every page and the homepage footer reads v0.27.112
+
 ## v0.27.111 (Dec 7, 2026)
 - NOWHERE TO GO TONIGHT (Sean): step 3 heading is now "Notify your DO" (was "Notify your DO and RLOC"); the line under it is unchanged. Website only.
 - app/sw.js CACHE is now sepa-tools-77
