@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.100 (Dec 7, 2026)
+- PHONE NOTIFICATIONS FOR NEW ANNOUNCEMENTS (Sean): announcements posted with the launcher's + button send a phone notification ("New announcement", the title and message) and put a number on the SEPA Tools icon. Announcements only, never Upcoming Events; rows typed straight into the Sheet never notify. Nothing is asked by itself: opening Announcements shows a box with Turn on / No thanks; No thanks leaves a small "Turn on notifications" link at the end of the list; Turn off is in the green "Notifications are on" box. iPhones need SEPA Tools added to the Home Screen first (a line says so). Tapping a notification opens the app with Announcements open (?ann=open); opening the list clears the icon number. Sent through OneSignal (free plan, account under sepalibrary@gmail.com): App ID in app/index.html (ONESIGNAL_APP_ID) and the Settings tab; REST API key only in the Settings tab. While they are blank, all of this stays hidden. GOOGLE SCRIPT CHANGE: deployed as Version 49.
+- app/sw.js loads OneSignal's worker and keeps the icon number; CACHE is now sepa-tools-66
+- Version number is now ?v=0.27.100 on every page and the homepage footer reads v0.27.100
+
 ## v0.27.99 (Dec 7, 2026)
 - USING RC CARE WITH INCOMPLETE INFORMATION (Sean): third tile on the launcher's New Security Rules screen. New app-only page app/rcincomplete.html (noindex, not linked from the website) from Sean's document "Entering information into RC Care when you have incomplete identification": always open a case, six steps with the five RC Care screenshots (app/sec-img/, tap to enlarge), Situational Awareness note examples, and what happens next. Links to the Acceptable Forms of ID and Nowhere to Go Tonight pages. Saved on the phone for a weak signal. Website only.
 - app/sw.js CACHE is now sepa-tools-65

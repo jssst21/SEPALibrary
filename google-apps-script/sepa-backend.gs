@@ -2402,7 +2402,49 @@ function annAdd_(d) {
   var msg = !link ? '' : /volunteerconnection\.redcross\.org/i.test(link) ? 'Tap here to sign up' : 'Tap here for details';
   annLive_();   // makes the tab if it is not there yet
   tab_('Announcements').appendRow([today_(), safe_(title), msg, link, '', '']);
-  return { ok: true, items: annLive_() };
+  var sent = annPush_(title, msg);   // v0.27.100: phone notification (only for announcements posted from the app)
+  return { ok: true, items: annLive_(), pushed: sent };
+}
+
+/* PHONE NOTIFICATIONS FOR NEW ANNOUNCEMENTS (website v0.27.100, Sean Dec 7, 2026)
+   Only announcements posted with the + button in the app send a notification. Rows typed straight into the
+   Announcements tab never do, so fixing a typo in the Sheet never alerts anyone. New Upcoming Events never do
+   (Sean: announcements only, so nobody is spammed).
+   Sent through OneSignal (free plan; account under sepalibrary@gmail.com). Two rows in the Settings tab, added
+   blank the first time this runs:
+     OneSignal App ID         - from OneSignal > Settings > Keys & IDs (also typed into app/index.html)
+     OneSignal REST API key   - from the same page. PRIVATE: it lives only in this Sheet, never in the website.
+   While either row is blank, nothing is sent and posting works as before.
+   Tapping the notification opens the app with the Announcements list open (?ann=open). */
+var PUSH_ID_LABEL = 'OneSignal App ID (phone notifications for new announcements)';
+var PUSH_KEY_LABEL = 'OneSignal REST API key (PRIVATE, keep only here)';
+function pushSettings_() {
+  var sh = tab_('Settings'), data = sh.getDataRange().getValues(), out = { id: '', key: '' }, seenId = false, seenKey = false;
+  for (var i = 0; i < data.length; i++) {
+    if (String(data[i][0]).trim() === PUSH_ID_LABEL) { seenId = true; out.id = escText_(data[i][1]).trim(); }
+    if (String(data[i][0]).trim() === PUSH_KEY_LABEL) { seenKey = true; out.key = escText_(data[i][1]).trim(); }
+  }
+  if (!seenId) sh.appendRow([PUSH_ID_LABEL, '']);
+  if (!seenKey) sh.appendRow([PUSH_KEY_LABEL, '']);
+  return out;
+}
+function annPush_(title, msg) {
+  try {
+    var s = pushSettings_();
+    if (!s.id || !s.key) return false;
+    var r = UrlFetchApp.fetch('https://api.onesignal.com/notifications?c=push', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: (/^os_v2_/.test(s.key) ? 'Key ' : 'Basic ') + s.key },
+      payload: JSON.stringify({
+        app_id: s.id, target_channel: 'push', included_segments: ['Total Subscriptions'],
+        headings: { en: 'New announcement' }, contents: { en: title + (msg ? '\n' + msg : '') },
+        web_url: 'https://sepalibrary.org/app/?ann=open'
+      })
+    });
+    var code = r.getResponseCode();
+    if (code >= 300) Logger.log('OneSignal said ' + code + ': ' + r.getContentText().slice(0, 300));
+    return code < 300;
+  } catch (e) { Logger.log('OneSignal error: ' + e); return false; }
 }
 function annRemove_(d) {
   var no = escDenied_(d); if (no) return no;

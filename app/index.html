@@ -80,6 +80,20 @@
   .ann-item p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
   .ann-item small { display: block; margin-top: 6px; font-size: 12.5px; color: #7a6f68; }
   .ann-item .go { color: var(--red); font-weight: 700; }
+  /* v0.27.100 PHONE NOTIFICATIONS: the box at the top of the opened Announcements list (see NOTIFICATIONS script) */
+  .ntf { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #fff8dc; color: var(--ink); border: 2px solid #ffd54a; }
+  .ntf > svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ntf > div { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.35; }
+  .ntf b { display: block; font-size: 15.5px; }
+  .ntf .btns { flex: none; display: flex; flex-direction: column; gap: 6px; }
+  .ntf button { border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: inherit; font-size: 15px; font-weight: 700; padding: 10px 14px; cursor: pointer; }
+  .ntf button.no { background: #fff; color: var(--navy); border: 2px solid var(--navy); padding: 8px 12px; }
+  .ntf.on { background: #eef6f0; border-color: #b9dcc4; }
+  .ntf.on > svg { stroke: #1e7b3a; }
+  .ntf button.off { background: none; color: #7a6f68; font-size: 13.5px; font-weight: 400; text-decoration: underline; padding: 4px; }
+  .ntf-end { padding: 2px 4px; text-align: right; font-size: 14px; }
+  .ntf-end button { border: 0; background: none; color: #fff; font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 4px; }
+  .ntf-end span { opacity: .9; }
   .ann-none { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .92); color: var(--ink); font-size: 15px; }
   .tile.practice { background: #fdf3f4; }
   .tile.practice svg { stroke: var(--navy); }
@@ -380,7 +394,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.99"></script>
+<script src="../js/config.js?v=0.27.100"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -403,14 +417,20 @@
         // target=_blank so Volunteer Connection opens in Safari and keeps the sign-in (see v0.27.16)
         return '<li>' + (a.u ? '<a class="ann-item" target="_blank" rel="noopener" href="' + esc(a.u) + '">' + inner + '</a>' : '<div class="ann-item">' + inner + '</div>') + '</li>';
       }).join('') : '<li class="ann-none">No announcements right now.</li>';
+      var n = window.SEPANtfRow ? window.SEPANtfRow() : null;   // v0.27.100 phone notifications (script below)
+      if (n && n.top) list.insertAdjacentHTML('afterbegin', n.top);
+      if (n && n.end) list.insertAdjacentHTML('beforeend', n.end);
     }
+    window.SEPAAnnDraw = draw;
+    function openList() { list.hidden = false; bar.setAttribute('aria-expanded', true); put('sepaAnnSeen', items.map(key)); draw(); if (window.SEPAClearBadge) window.SEPAClearBadge(); }
     bar.addEventListener('click', function () {
-      var open = list.hidden; list.hidden = !open; bar.setAttribute('aria-expanded', open);
-      if (open) { put('sepaAnnSeen', items.map(key)); draw(); }
+      if (list.hidden) openList(); else { list.hidden = true; bar.setAttribute('aria-expanded', false); }
     });
+    // v0.27.100: tapping a phone notification opens the app at ?ann=open, with the list already open
+    if (/[?&]ann=open/.test(location.search)) setTimeout(openList, 0);
     items = get('sepaAnnLast', []); draw();
     function load() { if (window.SEPA_BACKEND_URL) fetch(SEPA_BACKEND_URL + '?ann=1&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.ok && d.items) { items = d.items; put('sepaAnnLast', items); draw(); }
+      if (d && d.ok && d.items) { items = d.items; put('sepaAnnLast', items); if (!list.hidden) put('sepaAnnSeen', items.map(key)); draw(); }
     }).catch(function () {}); }
     load(); window.addEventListener('sepa-ann-refresh', load);   // v0.27.95: after adding or removing one from the + panel
   })();
@@ -492,6 +512,68 @@
   })();
 </script>
 <script>
+  /* v0.27.100 PHONE NOTIFICATIONS FOR NEW ANNOUNCEMENTS (Sean, Dec 7). Sent through OneSignal (free plan, account under
+     sepalibrary@gmail.com). Only announcements posted with the + button send one (sepa-backend.gs, annPush_).
+     Nothing is asked by itself: a box at the top of the opened Announcements list offers Turn on / No thanks.
+     No thanks hides the box on that phone and leaves a small "Turn on notifications" link at the end of the list.
+     iPhones only allow notifications for SEPA Tools added to the Home Screen; in Safari a short line says so.
+     The number on the app icon is kept by sw.js (push) and cleared here when the list is opened.
+     ONESIGNAL_APP_ID: from OneSignal > Settings > Keys & IDs. While it is blank, all of this stays hidden. */
+  (function () {
+    var ONESIGNAL_APP_ID = '2e24c481-bfe4-41f2-bc8f-81c3a2104023';
+    var SAFARI_WEB_ID = 'web.onesignal.auto.33cdb166-8fda-4ab6-bcd3-b18b9bc1d285';   // for older Macs (Safari 15 and earlier)
+    var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 20a2 2 0 0 0 4 0"/></svg>';
+    var os = null, msg = '';
+    function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function redraw() { if (window.SEPAAnnDraw) window.SEPAAnnDraw(); }
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    var supported = 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
+    window.SEPAClearBadge = function () {
+      try { if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {}
+      try { caches.open('sepa-badge').then(function (c) { return c.delete('/app/__badge'); }); } catch (e) {}
+    };
+    function isOn() { return lsGet('sepaNtf') === 'on' && supported && Notification.permission === 'granted'; }
+    window.SEPANtfRow = function () {
+      if (!ONESIGNAL_APP_ID) return null;
+      if (ios && !standalone) return { end: '<li class="ntf-end"><span>To get notifications on an iPhone, add SEPA Tools to your Home Screen first.</span></li>' };
+      if (!supported) return null;
+      if (Notification.permission === 'denied') return { end: '<li class="ntf-end"><span>Notifications are blocked in this phone\'s settings.</span></li>' };
+      if (isOn()) return { top: '<li class="ntf on">' + BELL + '<div><b>Notifications are on</b>You will get a notice for each new announcement.</div><button type="button" class="off" data-ntf="off">Turn off</button></li>' };
+      if (lsGet('sepaNtf') === 'no' || lsGet('sepaNtf') === 'off') return { end: '<li class="ntf-end"><button type="button" data-ntf="on">Turn on notifications</button></li>' };
+      return { top: '<li class="ntf">' + BELL + '<div><b>Get new announcements on your phone</b>' + (msg || 'A notice and a number on the SEPA Tools icon. You can turn it off any time.') + '</div>' +
+        '<span class="btns"><button type="button" data-ntf="on">Turn on</button><button type="button" class="no" data-ntf="no">No thanks</button></span></li>' };
+    };
+    function withOS(fn) { window.OneSignalDeferred = window.OneSignalDeferred || []; window.OneSignalDeferred.push(fn); }
+    document.getElementById('ann-list').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ntf]'); if (!b) return;
+      var what = b.getAttribute('data-ntf');
+      if (what === 'no') { lsSet('sepaNtf', 'no'); redraw(); return; }
+      if (what === 'off') { lsSet('sepaNtf', 'off'); withOS(function (O) { return O.User.PushSubscription.optOut(); }); redraw(); return; }
+      // Turn on: the phone's own question must come straight from this tap (Apple's rule)
+      b.disabled = true;
+      var asked = Notification.requestPermission();
+      Promise.resolve(asked).then(function (p) {
+        if (p !== 'granted') { msg = p === 'denied' ? 'Notifications were not allowed. You can allow them later in the phone\'s settings.' : ''; redraw(); return; }
+        lsSet('sepaNtf', 'on'); redraw();
+        withOS(function (O) { return O.User.PushSubscription.optIn(); });
+      });
+    });
+    if (ONESIGNAL_APP_ID && supported && !(ios && !standalone)) {
+      withOS(function (O) {
+        return O.init({ appId: ONESIGNAL_APP_ID, safari_web_id: SAFARI_WEB_ID, serviceWorkerPath: 'app/sw.js', serviceWorkerParam: { scope: '/app/' },
+          autoResubscribe: true, notifyButton: { enable: false } }).then(function () {
+          // keep the box honest if the phone's setting was changed outside the app
+          if (lsGet('sepaNtf') === 'on' && !O.User.PushSubscription.optedIn && Notification.permission === 'granted') O.User.PushSubscription.optIn();
+        });
+      });
+      var sc = document.createElement('script'); sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; sc.defer = true; document.head.appendChild(sc);
+    }
+    redraw();
+  })();
+</script>
+<script>
   /* v0.27.95 ADD AND REMOVE ANNOUNCEMENTS (Sean, Dec 7). The + at the bottom left. Uses the HQ login of the forms
      (token kept as sepaEscHQ, so a phone already logged in as HQ skips the login). Backend: annAdminList_, annAdd_,
      annRemove_ in sepa-backend.gs. Remove marks the row Hidden in the Sheet; adding the same title again is a new row. */
@@ -558,7 +640,7 @@
         b.disabled = false;
         if (needLogin(a)) return;
         if (!a.ok) return msg(a.error || 'Something went wrong.');
-        $('adm-name').value = ''; $('adm-url').value = ''; msg('Posted. It is on the Announcements list now.', true); refreshBar();
+        $('adm-name').value = ''; $('adm-url').value = ''; msg('Posted. It is on the Announcements list now.' + (a.pushed ? ' A notification went to phones that turned them on.' : ''), true); refreshBar();
       });
     };
     $('adm-rows').onclick = function (e) {
