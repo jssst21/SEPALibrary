@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.102 (Dec 7, 2026)
+- CALL FOR HELP IN SOLID GREEN (Sean): the wide Call for Help bar is now green with a white phone and white words, so it stands out on a scene. Website only.
+- app/sw.js CACHE is now sepa-tools-68
+- Version number is now ?v=0.27.102 on every page and the homepage footer reads v0.27.102
+
 ## v0.27.101 (Dec 7, 2026)
 - ANNOUNCEMENTS SHOW THREE AT A TIME (Sean): with more than three, the opened Announcements list becomes a box showing three (and the top of the fourth) that scrolls for the rest, with the yellow "Scroll for more announcements" tag underneath, like Upcoming Events. Nothing is deleted; announcements still go after 30 days. Three or fewer look as before.
 - ADD AND REMOVE EVENTS FROM THE LAUNCHER (Sean): the + panel (HQ login) now also has Add event and Remove event, the same pattern as announcements. Add event: name, date and start/end times (the phone's own pickers; saved as "6:00-8:00 PM"), and the event's own Volunteer Connection link. Links with "readstate=" or to the whole VC calendar are refused. Remove event types YES in the Hidden column (the row stays). Events never send phone notifications. The panel heading is now "Announcements and events". GOOGLE SCRIPT CHANGE: deployed as Version 50.

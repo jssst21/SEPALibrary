@@ -204,6 +204,10 @@
   #g-main .tile.wide { grid-column: 1 / -1; height: 64px; flex-direction: row; gap: 10px; }
   #g-main .tile.wide span { font-size: 17px; }
   #g-main .tile.wide svg { width: 30px; height: 30px; }
+  /* v0.27.101 (Sean, Dec 7): Call for Help in solid green so it stands out on a scene (the only colored button) */
+  #g-main .tile.help.wide { background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
+  #g-main .tile.help.wide svg { stroke: #fff; }
+  #g-main .tile.help.wide span { color: #fff; font-size: 19px; }
   @media (max-width: 340px) { #g-main .tile span { font-size: 15px; } }
   /* v0.27.89 UPCOMING EVENTS and COMMUNITY (Sean, Nov 1, 2026) */
   .ev-wrap[hidden] { display: none; }
@@ -418,7 +422,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.101"></script>
+<script src="../js/config.js?v=0.27.102"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
