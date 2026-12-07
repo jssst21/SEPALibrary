@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.113 (Dec 7, 2026)
+- ACCEPTABLE FORMS OF ID (Sean): green heading now "Only when first responders are still on scene"; navy heading now "If first responders are not on scene". Website only.
+- app/sw.js CACHE is now sepa-tools-79
+- Version number is now ?v=0.27.113 on every page and the homepage footer reads v0.27.113
+
 ## v0.27.112 (Dec 7, 2026)
 - ACCEPTABLE FORMS OF ID (Sean): the red note under Online institutional ID now reads "They must log in on their own device, and you must observe them doing so". Website only.
 - app/sw.js CACHE is now sepa-tools-78
