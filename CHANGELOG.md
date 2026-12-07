@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.108 (Dec 7, 2026)
+- NEW SECURITY RULES (Sean): the yellow "Always open a case" box from Using RC Care with Incomplete Info now also sits at the top of Acceptable Forms of ID and Nowhere to Go Tonight. Website only.
+- app/sw.js CACHE is now sepa-tools-74
+- Version number is now ?v=0.27.108 on every page and the homepage footer reads v0.27.108
+
 ## v0.27.107 (Dec 7, 2026)
 - ACCEPTABLE FORMS OF ID (Sean): third item under Never acceptable: "Unofficial mail, like personal letters or advertisements". Website only.
 - app/sw.js CACHE is now sepa-tools-73
