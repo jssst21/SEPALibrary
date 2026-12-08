@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.116 (Dec 8, 2026)
+- NEW SECURITY RULES (Sean): the "still in development" note now sits above each page's title. Website only.
+- app/sw.js CACHE is now sepa-tools-82
+- Version number is now ?v=0.27.116 on every page and the homepage footer reads v0.27.116
+
 ## v0.27.115 (Dec 8, 2026)
 - NOTIFICATIONS (Sean): once a phone has turned notifications on, the Announcements list shows nothing about it (the green "Notifications are on / Turn off" box is gone as intrusive). People can still turn them off in the phone's own settings. The Turn on / No thanks box is unchanged.
 - ACCEPTABLE FORMS OF ID (Sean): one term throughout, "tenant list from property management" (was "property manager's roll" under Never acceptable and "property manager's list" under on scene), matching the RC Care guide's example. Website only.
