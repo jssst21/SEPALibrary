@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.115 (Dec 8, 2026)
+- NOTIFICATIONS (Sean): once a phone has turned notifications on, the Announcements list shows nothing about it (the green "Notifications are on / Turn off" box is gone as intrusive). People can still turn them off in the phone's own settings. The Turn on / No thanks box is unchanged.
+- ACCEPTABLE FORMS OF ID (Sean): one term throughout, "tenant list from property management" (was "property manager's roll" under Never acceptable and "property manager's list" under on scene), matching the RC Care guide's example. Website only.
+- app/sw.js CACHE is now sepa-tools-81
+- Version number is now ?v=0.27.115 on every page and the homepage footer reads v0.27.115
+
 ## v0.27.114 (Dec 7, 2026)
 - NEW SECURITY RULES (Sean): a note at the top of all three security pages: "These policies are still in development. Use the Call for Help button with questions." White box with red text; Call for Help links to the Call for Help page. Website only.
 - app/sw.js CACHE is now sepa-tools-80

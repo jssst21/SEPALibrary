@@ -422,7 +422,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.114"></script>
+<script src="../js/config.js?v=0.27.115"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -584,7 +584,7 @@
       if (ios && !standalone) return { end: '<li class="ntf-end"><span>To get notifications on an iPhone, add SEPA Tools to your Home Screen first.</span></li>' };
       if (!supported) return null;
       if (Notification.permission === 'denied') return { end: '<li class="ntf-end"><span>Notifications are blocked in this phone\'s settings.</span></li>' };
-      if (isOn()) return { top: '<li class="ntf on">' + BELL + '<div><b>Notifications are on</b>You will get a notice for each new announcement.</div><button type="button" class="off" data-ntf="off">Turn off</button></li>' };
+      if (isOn()) return null;   // v0.27.115 (Sean, Dec 8): once on, show nothing (no green box, no Turn off); the phone's own settings can turn them off
       if (lsGet('sepaNtf') === 'no' || lsGet('sepaNtf') === 'off') return { end: '<li class="ntf-end"><button type="button" data-ntf="on">Turn on notifications</button></li>' };
       return { top: '<li class="ntf">' + BELL + '<div><b>Get new announcements on your phone</b>' + (msg || 'A notice and a number on the SEPA Tools icon. You can turn it off any time.') + '</div>' +
         '<span class="btns"><button type="button" data-ntf="on">Turn on</button><button type="button" class="no" data-ntf="no">No thanks</button></span></li>' };
