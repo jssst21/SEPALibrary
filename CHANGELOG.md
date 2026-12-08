@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.114 (Dec 7, 2026)
+- NEW SECURITY RULES (Sean): a note at the top of all three security pages: "These policies are still in development. Use the Call for Help button with questions." White box with red text; Call for Help links to the Call for Help page. Website only.
+- app/sw.js CACHE is now sepa-tools-80
+- Version number is now ?v=0.27.114 on every page and the homepage footer reads v0.27.114
+
 ## v0.27.113 (Dec 7, 2026)
 - ACCEPTABLE FORMS OF ID (Sean): green heading now "Only when first responders are still on scene"; navy heading now "If first responders are not on scene". Website only.
 - app/sw.js CACHE is now sepa-tools-79
