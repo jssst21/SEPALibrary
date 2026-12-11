@@ -5,6 +5,7 @@
 - Onboarding (pages/new.html): "Close this tab" is now "Back" and goes to the launcher main screen. The Spanish page (new-es.html) matches ("Volver").
 - RULE (Sean): nothing a launcher user can reach should ever lead to the website; the website is just where the linked pages are built. The four Get the Launcher pages (get-app/) had "Close this tab" pointing at the website homepage; it is now "Back" and goes to the launcher main screen. Checked every page reachable from the launcher: no other links lead to the website (the parked Mass Care and Community buttons are hidden).
 - Same label everywhere (Sean agreed): the top link on the Large Scene and Reception start screens and on Onboarding now reads "Back" (Spanish: "Volver") and simply goes to the launcher main screen.
+- Android, iPhone and Laptop pages: removed the bottom "Back" link (it went to the Get the Launcher page, not the launcher), so the only Back is the one at the top.
 - app/sw.js CACHE is now sepa-tools-97
 - Version number is now ?v=0.27.131 on every page and the homepage footer reads v0.27.131
 
