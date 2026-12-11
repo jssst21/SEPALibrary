@@ -71,3 +71,12 @@
 .ill .pi { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
 .ill .pi svg, .ill svg.tabs { width: 22px; height: 22px; fill: none; stroke: #222; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ill .pi svg rect { fill: #222; }
+
+/* v0.27.128 (Sean, Dec 11): laptop install page (get-app/laptop.html). Chrome/Edge and Mac Safari; Firefox left out on purpose. */
+.lt-open { display: inline-block; margin: 10px 0 2px; padding: 12px 24px; border-radius: 999px; background: #ae273a; color: #fff; font-weight: 700; text-decoration: none; }
+.lt-small { margin: 8px 0 0; font-size: 15px; color: #444; line-height: 1.45; }
+.lt-bar { max-width: 420px; }
+.lt-inst { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; outline: 3px solid #e8a400; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(255,213,74,.45); }
+.lt-inst svg { width: 22px; height: 22px; fill: none; stroke: #222; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lt-second { margin-top: 22px; }
+.lt-find { max-width: 720px; margin: 20px auto 0; color: #fff; font-size: 16px; text-align: center; line-height: 1.45; }

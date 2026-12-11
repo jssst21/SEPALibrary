@@ -17,8 +17,8 @@
      (sepalibrary.org/app). It is only a set of buttons: each opens that tool's own site. It logs in to
      nothing and stores nothing. To change a button, edit its line in the grid below (the address is in
      href="..."). The buttons appear in the order they are listed.
-     The yellow "To put the SEPA Tools Launcher on your phone:" card shows only in a browser, not once the
-     app is on the home screen. Its QR code (qr.svg, for sepalibrary.org/launcher, which forwards here) shows only on computers.
+     v0.27.128: the yellow phone-install card is gone. In a browser, an "Install on your phone or laptop" link under Share
+     opens get-app/ (Android, iPhone, Laptop). It hides once the launcher is installed.
      RULE (Sean, Oct 16, 2026): whenever buttons here are moved, added or changed, the "Share SEPA Tools
      with someone" button must still be on screen without scrolling. Check on a 390 x 844 phone. -->
 <style>
@@ -102,31 +102,11 @@
   .tile.practice svg { stroke: var(--navy); }
   .tile.practice em { position: absolute; top: 7px; right: 7px; padding: 1px 6px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 10px; font-style: normal; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
   .note { margin: 18px 0 0; font-size: 13.5px; text-align: center; opacity: .9; }
-  .install { margin: 22px 0 0; padding: 14px 16px; border-radius: 14px; background: rgba(0, 0, 0, .18); font-size: 15px; line-height: 1.45; }
-  .install h2 { margin: 0 0 6px; font-size: 17px; }
-  .install p { margin: 6px 0 0; }
   @media (display-mode: standalone) { .install { display: none; } }
   .foot { margin: 18px 0 0; text-align: center; font-size: 13px; }
   .foot a { color: #fff; }
   @media (max-width: 340px) { .tile span { font-size: 13px; } .tile svg { width: 32px; height: 32px; } }
   @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
-  .inst { margin: 0 0 20px; border-radius: 16px; background: #fff; color: var(--ink); overflow: hidden; box-shadow: 0 6px 16px rgba(40, 6, 12, .45); border: 3px solid #ffd54a; }
-  .inst-head { margin: 0; padding: 14px 16px; background: #ffd54a; color: #2a2420; font-size: 19px; line-height: 1.25; }
-  .inst-cols { display: grid; grid-template-columns: 1fr; }
-  .inst-col { padding: 12px 16px 4px; }
-  .inst-col + .inst-col { border-top: 1px solid #eee3d0; }
-  .inst-os { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
-  .inst ol { list-style: none; margin: 0; padding: 0; }
-  .inst li { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 16px; line-height: 1.3; }
-  .inst li b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-size: 15px; }
-  .inst .ico { display: inline-block; width: 22px; height: 22px; margin-left: 4px; vertical-align: -5px; fill: none; stroke: #1a73e8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .inst .ico circle { fill: #1a73e8; stroke: none; }
-  .inst-more { margin: 0 0 10px; font-size: 14px; } .inst-more a { color: var(--red); font-weight: 700; }
-  .inst-done { margin: 0; padding: 10px 16px 14px; background: #fdf3f4; font-size: 15px; }
-  .inst-qr { display: none; align-items: center; gap: 16px; padding: 14px 16px; border-top: 1px solid #eee3d0; }
-  .inst-qr p { margin: 0; font-size: 15px; }
-  @media (min-width: 700px) { .inst-cols { grid-template-columns: 1fr 1fr; } .inst-col + .inst-col { border-top: 0; border-left: 1px solid #eee3d0; } .inst-qr { display: flex; } }
-  @media (display-mode: standalone) { .inst { display: none; } }
   /* SHARE (v0.27.23): the "Share SEPA Tools with someone" bar under the buttons opens a full screen with a
      big QR code (qr.svg, for sepalibrary.org/launcher) that the other person scans with their camera, plus a
      "Send the link" button that opens the phone's own share menu (text, AirDrop, email...). */
@@ -136,9 +116,13 @@
   .share-btn svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   /* v0.27.95 (Sean, Dec 7): ADD AND REMOVE ANNOUNCEMENTS from the app. A small navy + at the bottom left opens
      a panel: HQ login (the same login as the forms, kept as sepaEscHQ), then Add or Remove. See sepa-backend.gs, annAdd_. */
-  body { padding-bottom: calc(env(safe-area-inset-bottom) + 70px); }
-  .adm-plus { position: fixed; left: 14px; bottom: calc(env(safe-area-inset-bottom) + 14px); z-index: 8; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #fff;
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+  .adm-plus { margin: 16px auto 0; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #fff;
     background: linear-gradient(180deg, #33548a, #182b48); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); opacity: .85; cursor: pointer; }
+  /* v0.27.128: "Install on your phone or laptop" link under Share, only in a browser */
+  .get-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 0; color: #fff; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .get-link svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (display-mode: standalone) { .get-link { display: none; } }
   .adm-plus svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
   .adm { position: fixed; inset: 0; z-index: 30; background: rgba(20, 10, 12, .55); display: flex; align-items: flex-end; justify-content: center; }
   .adm[hidden] { display: none; }
@@ -181,7 +165,6 @@
   .sh .hint { margin: 8px 0 20px; font-size: 14px; color: #7a6f68; min-height: 1.3em; }
   .sh .done { margin-top: auto; width: 100%; max-width: 340px; min-height: 50px; border: 2px solid var(--red); border-radius: 14px; background: #fff;
     color: var(--red); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
-  .inst-alt { display: block; margin-top: 3px; font-style: normal; font-size: 14px; color: #5a514b; }
   /* v0.27.49 Mass Care and Beta Tests grids (Sean: app buttons always as a grid) */
   .subhead { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; min-height: 46px; }
   .subhead[hidden], .grid[hidden] { display: none; }
@@ -255,34 +238,6 @@
   <h1>SEPA Tools</h1>
   <p class="sub">SEPA Disaster Action Team</p>
 
-  <section class="inst">
-    <h2 class="inst-head">To put the SEPA Tools Launcher on your phone:</h2>
-    <div class="inst-cols">
-      <div class="inst-col">
-        <p class="inst-os">iPhone</p>
-        <ol>
-          <li><b>1</b><span>In <strong>Safari</strong>, tap <strong>&bull;&bull;&bull;</strong> at the bottom right. <em class="inst-alt">No &bull;&bull;&bull;? Tap the small icon at the left end of the address bar instead.</em></span></li>
-          <li><b>2</b><span>Tap <strong>Share</strong> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg></span></li>
-          <li><b>3</b><span>Tap <strong>View More</strong> &#8964;</span></li>
-          <li><b>4</b><span>Scroll down, tap <strong>Add to Home Screen</strong> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>, then <strong>Add</strong></span></li>
-        </ol>
-        <p class="inst-more"><a href="../get-app/iphone.html">Step-by-step with pictures</a></p>
-      </div>
-      <div class="inst-col">
-        <p class="inst-os">Android</p>
-        <ol>
-          <li><b>1</b><span>Open this page in <strong>Chrome</strong></span></li>
-          <li><b>2</b><span>Tap the <strong>menu</strong> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></span></li>
-          <li><b>3</b><span>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong></span></li>
-        </ol>
-      </div>
-    </div>
-    <p class="inst-done">Then tap the red <strong>SEPA Tools</strong> icon on your home screen any time.</p>
-    <div class="inst-qr">
-      <img src="qr.svg" alt="QR code for sepalibrary.org/launcher" width="132" height="132">
-      <p><strong>On a computer?</strong> Point your phone's camera at this code to open SEPA Tools on your phone, or go to <strong>sepalibrary.org/launcher</strong>.</p>
-    </div>
-  </section>
 
   <section class="ann" aria-label="Announcements">
     <button class="ann-bar" id="ann-bar" type="button" aria-expanded="false" aria-controls="ann-list">
@@ -401,6 +356,12 @@
   </nav>
 
   <button class="share-btn" id="share-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg>Share SEPA Tools with someone</button>
+  <!-- v0.27.128 (Sean, Dec 11): install link (browser only; opens Get the Launcher with Android, iPhone and Laptop buttons),
+       replacing the yellow phone-install box that used to sit at the top. -->
+  <a class="get-link" href="../get-app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M5 20h14"/></svg>Install on your phone or laptop</a>
+  <!-- v0.27.95 (Sean, Dec 7): add and remove announcements (HQ login). Script at the end, ADD AND REMOVE ANNOUNCEMENTS.
+       v0.27.128: no longer pinned to the bottom left; centered under the install link. -->
+  <button class="adm-plus" id="adm-plus" type="button" aria-label="Add or remove announcements and events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
 
   <div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden>
     <h2 id="sh-title">Get SEPA Tools</h2>
@@ -413,15 +374,8 @@
     <button class="done" id="sh-done" type="button">Done</button>
   </div>
 
-  <p class="note">Each button opens that tool's own site. You sign in there, as usual.</p>
-
-
-
-  <p class="foot"><a href="/index.html">SEPA Resource Library website</a></p>
 </div>
 
-  <!-- v0.27.95 (Sean, Dec 7): add and remove announcements (HQ login). Script at the end, ADD AND REMOVE ANNOUNCEMENTS. -->
-  <button class="adm-plus" id="adm-plus" type="button" aria-label="Add or remove announcements and events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
   <div class="adm" id="adm" role="dialog" aria-modal="true" aria-labelledby="adm-title" hidden>
     <div class="adm-card">
       <h2 id="adm-title">Announcements</h2>
@@ -468,7 +422,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.127"></script>
+<script src="../js/config.js?v=0.27.128"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.

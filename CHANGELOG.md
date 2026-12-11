@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.27.128 (Dec 11, 2026)
+- LAPTOP INSTALL (Sean): new page get-app/laptop.html with steps for Chrome or Edge (Windows or Mac) and Safari on a Mac (File > Add to Dock), plus how to keep it in the Dock or taskbar and find it later. Firefox left out on purpose (it can't install web apps). Styles at the end of css/get-app.css.
+- Get the Launcher page: third "Install for Laptop" button next to Android and iPhone.
+- Launcher (app/index.html): the yellow phone-install box at the top is gone. Instead, under Share, an "Install on your phone or laptop" link opens the Get the Launcher page (Android, iPhone, Laptop buttons). The link only shows in a browser, not once installed.
+- Launcher: the blue + (HQ announcements and events) is no longer pinned to the bottom left; it sits centered under the install link (under Share once installed). The "Each button opens that tool's own site" line and the "SEPA Resource Library website" link at the bottom are removed.
+- Fixed: the footers on the get-app pages still said v0.27.6.
+- app/sw.js CACHE is now sepa-tools-94
+- Version number is now ?v=0.27.128 on every page and the homepage footer reads v0.27.128
+
 ## v0.27.127 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): a yellow "Always open a case" box sits at the top, title centered with no icon (section labels stay white; gold was tried and dropped). Spacing tightened slightly so Share stays on screen without scrolling.
 - ALWAYS OPEN A CASE box (Sean): new wording on the security screen and all three guide pages (ID, Nowhere to Go, RC Care with Incomplete Info): "No usable ID? Open the case anyway, skipping confirmations where needed. Follow-up verification teams can only help with ID once a case exists." Website only.
