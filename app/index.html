@@ -201,15 +201,18 @@
      People are to call it the "launcher", not the "app" (Sean). */
   .tile.parked { display: none; }
   /* v0.27.123 (Sean, Dec 11): New Security Rules: OneSource Toolkit centered on its own row, then an "Informal Guides" label over the three guides */
-  #g-sec .sec-center { grid-column: 2; }
+  #g-sec .sec-center { grid-column: 2; justify-self: center; width: 116%; }   /* v0.27.126 (Sean): OneSource Toolkit a touch larger, the formal Red Cross tool */
+  #g-sec .sec-center svg { width: 44px; height: 44px; }
+  #g-sec .sec-center span { font-size: 16px; }
   /* v0.27.125 (Sean, Dec 11): section labels in small capitals with a divider line on each side, so they read as page breaks, not buttons */
-  #g-sec .sec-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 6px 0 -2px; font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ffe0e4; }
+  #g-sec .sec-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 12px 0 2px; font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ffe0e4; }
   #g-sec .sec-label::before, #g-sec .sec-label::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
   /* v0.27.125: no title on the New Security Rules screen (the button that opens it already says so), just Back */
   .subhead.notitle h2 { display: none; }
   .subhead.notitle { margin-bottom: 8px; }
-  #g-sec .sec-label:first-child { margin-top: 0; }
-  #g-sec .tile.help.wide { grid-column: 1 / -1; justify-self: center; width: 78%; margin-top: 8px; aspect-ratio: auto; height: 52px; flex-direction: row; gap: 8px; background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
+  #g-sec .sec-label:first-child { margin-top: 4px; }
+  #g-sec { gap: 15px; }   /* v0.27.126: a little more air between everything on this screen (was 12px) */
+  #g-sec .tile.help.wide { grid-column: 1 / -1; justify-self: center; width: 78%; margin-top: 12px; aspect-ratio: auto; height: 52px; flex-direction: row; gap: 8px; background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
   #g-sec .tile.help.wide svg { width: 24px; height: 24px; stroke: #fff; }
   #g-sec .tile.help.wide span { color: #fff; font-size: 17px; }   /* v0.27.124: smaller and lower so it doesn't dominate */
   #g-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -455,7 +458,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.125"></script>
+<script src="../js/config.js?v=0.27.126"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.

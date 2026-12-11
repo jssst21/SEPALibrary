@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.126 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): a little more space between everything on the screen (buttons 15px apart instead of 12, more room above and below each section label, Call for Help a bit lower). Same layout. The OneSource Toolkit button is a touch larger (about 15%, slightly bigger icon and words), since it is the formal Red Cross tool. Website only.
+- app/sw.js CACHE is now sepa-tools-92
+- Version number is now ?v=0.27.126 on every page and the homepage footer reads v0.27.126
+
 ## v0.27.125 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): the section labels (OFFICIAL TOOLS, INFORMAL GUIDES, QUESTIONS?) are now larger small capitals with a divider line on each side, so they read as page breaks rather than competing with the white buttons. The screen title "New Security Rules" is removed (the button that opens it already says it); just Back at the top. Website only.
 - app/sw.js CACHE is now sepa-tools-91
