@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.123 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): an "Official Tools" label over the OneSource Toolkit, matching "Informal Guides", and the green Call for Help bar at the bottom of the screen under a "Questions?" label. Website only.
+- app/sw.js CACHE is now sepa-tools-89
+- Version number is now ?v=0.27.123 on every page and the homepage footer reads v0.27.123
+
 ## v0.27.122 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): "Using" dropped: the tile reads "RC Care with Incomplete Info" and the page title "RC Care with Incomplete Information". Website only.
 - NEW SECURITY RULES LAYOUT (Sean): OneSource Toolkit centered on its own row, then an "Informal Guides" label over Acceptable Forms of ID, Nowhere to Go Tonight and RC Care with Incomplete Info.
