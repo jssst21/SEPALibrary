@@ -215,6 +215,14 @@
   #g-sec .tile.help.wide { grid-column: 1 / -1; justify-self: center; width: 78%; margin-top: 12px; aspect-ratio: auto; height: 52px; flex-direction: row; gap: 8px; background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
   #g-sec .tile.help.wide svg { width: 24px; height: 24px; stroke: #fff; }
   #g-sec .tile.help.wide span { color: #fff; font-size: 17px; }   /* v0.27.124: smaller and lower so it doesn't dominate */
+  /* v0.27.127 (Sean, Dec 11): option B. Gold section labels and lines so they pop on the red, a yellow "Always open a case" box at the top,
+     and slightly tighter spacing so Share stays on screen without scrolling. */
+  #g-sec { gap: 13px; }
+  #g-sec .sec-label { margin: 8px 0 0; }   /* labels back to the v0.27.125 white (Sean disliked gold) */
+  #g-sec .tile.help.wide { margin-top: 6px; }
+  #g-sec .sec-rule { grid-column: 1 / -1; padding: 9px 12px; border-radius: 14px; background: #ffd54a; color: #2a2420; box-shadow: 0 3px 8px rgba(60, 8, 16, .35); margin-bottom: 2px; }
+  #g-sec .sec-rule b { display: block; text-align: center; font-size: 16px; }   /* title centered, no icon (Sean) */
+  #g-sec .sec-rule p { margin: 1px 0 0; font-size: 13.5px; line-height: 1.3; }
   #g-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #g-main .tile { aspect-ratio: auto; height: 111px; }
   #g-main .tile span { font-size: 16.5px; }
@@ -348,6 +356,8 @@
   </nav>
   <!-- v0.27.97 (Sean, Dec 7): New Security Rules opens its own grid (#security). More tiles to come. -->
   <nav class="grid" id="g-sec" aria-label="New Security Rules" hidden>
+    <!-- v0.27.127 (Sean, Dec 11): Always open a case, at the top -->
+    <div class="sec-rule"><b>Always open a case</b><p>No usable ID? Open the case anyway, skipping confirmations where needed. Follow-up verification teams can only help with ID once a case exists.</p></div>
     <p class="sec-label">Official Tools</p>
     <!-- v0.27.118 (Sean, Dec 11): OneSource Toolkit (named Official Toolkit until v0.27.120). Opens Red Cross's toolkit page on OneSource (VC login).
          v0.27.121: back to a direct link; the #toolkit grid below is parked and only holds the parked Standard & Enhanced copy. -->
@@ -458,7 +468,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.126"></script>
+<script src="../js/config.js?v=0.27.127"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.

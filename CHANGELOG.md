@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.127 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): a yellow "Always open a case" box sits at the top, title centered with no icon (section labels stay white; gold was tried and dropped). Spacing tightened slightly so Share stays on screen without scrolling.
+- ALWAYS OPEN A CASE box (Sean): new wording on the security screen and all three guide pages (ID, Nowhere to Go, RC Care with Incomplete Info): "No usable ID? Open the case anyway, skipping confirmations where needed. Follow-up verification teams can only help with ID once a case exists." Website only.
+- app/sw.js CACHE is now sepa-tools-93
+- Version number is now ?v=0.27.127 on every page and the homepage footer reads v0.27.127
+
 ## v0.27.126 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): a little more space between everything on the screen (buttons 15px apart instead of 12, more room above and below each section label, Call for Help a bit lower). Same layout. The OneSource Toolkit button is a touch larger (about 15%, slightly bigger icon and words), since it is the formal Red Cross tool. Website only.
 - app/sw.js CACHE is now sepa-tools-92
