@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.121 (Dec 11, 2026)
+- ONESOURCE TOOLKIT (Sean): back to one button. The OneSource Toolkit tile opens Red Cross's toolkit page https://onesource.redcross.org/page/18796 directly (no screen of its own). The Standard & Enhanced copy is parked: app/standard.html stays in the folder, unlinked, in case it is wanted again (its hidden tile sits in the unused #toolkit grid). Website only.
+- app/sw.js CACHE is now sepa-tools-87 (standard.html no longer saved on phones)
+- Version number is now ?v=0.27.121 on every page and the homepage footer reads v0.27.121
+
 ## v0.27.120 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): the Official Toolkit tile and its screen are renamed "OneSource Toolkit". Website only.
 - app/sw.js CACHE is now sepa-tools-86

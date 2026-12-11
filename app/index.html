@@ -330,8 +330,9 @@
   </nav>
   <!-- v0.27.97 (Sean, Dec 7): New Security Rules opens its own grid (#security). More tiles to come. -->
   <nav class="grid" id="g-sec" aria-label="New Security Rules" hidden>
-    <!-- v0.27.118 (Sean, Dec 11): Official Toolkit (renamed OneSource Toolkit, v0.27.120). Since v0.27.119 it opens its own grid (#toolkit): the OneSource toolkit and Standard & Enhanced -->
-    <a class="tile" href="#toolkit">
+    <!-- v0.27.118 (Sean, Dec 11): OneSource Toolkit (named Official Toolkit until v0.27.120). Opens Red Cross's toolkit page on OneSource (VC login).
+         v0.27.121: back to a direct link; the #toolkit grid below is parked and only holds the parked Standard & Enhanced copy. -->
+    <a class="tile" href="https://onesource.redcross.org/page/18796">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3 13h18M10.5 12v2.5M13.5 12v2.5"/></svg><span>OneSource Toolkit</span></a>
     <a class="tile" href="id.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5 16.2c.6-1.7 2-2.6 3.5-2.6s2.9.9 3.5 2.6M14.5 10h4M14.5 13.5h4"/></svg><span>Acceptable Forms of ID</span></a>
@@ -343,9 +344,9 @@
   <!-- v0.27.119 (Sean, Dec 11): Official Toolkit grid (#toolkit). OneSource Toolkit opens Red Cross's own page (volunteers sign in
        with their Volunteer Connection login); Standard & Enhanced is our word-for-word copy of OneSource page 18929 (app/standard.html). -->
   <nav class="grid" id="g-tool" aria-label="OneSource Toolkit" hidden>
-    <a class="tile" href="https://onesource.redcross.org/page/18796">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3 13h18M10.5 12v2.5M13.5 12v2.5"/></svg><span>OneSource Toolkit</span></a>
-    <a class="tile" href="standard.html">
+    <!-- v0.27.121 (Sean, Dec 11): Standard & Enhanced PARKED (our word-for-word copy, app/standard.html, kept but not shown).
+         Sean: these will be launchers to each OneSource page instead. To bring it back, delete "parked" here. -->
+    <a class="tile parked" href="standard.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5l2 2 4-4"/><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 17h8"/></svg><span>Standard &amp; Enhanced</span></a>
   </nav>
   <nav class="grid" id="g-mc" aria-label="Mass Care" hidden>
@@ -433,7 +434,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.120"></script>
+<script src="../js/config.js?v=0.27.121"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
