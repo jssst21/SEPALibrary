@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.27.125 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): the section labels (OFFICIAL TOOLS, INFORMAL GUIDES, QUESTIONS?) are now larger small capitals with a divider line on each side, so they read as page breaks rather than competing with the white buttons. The screen title "New Security Rules" is removed (the button that opens it already says it); just Back at the top. Website only.
+- app/sw.js CACHE is now sepa-tools-91
+- Version number is now ?v=0.27.125 on every page and the homepage footer reads v0.27.125
+
+## v0.27.124 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): the screen title sits on its own line under Back (no more two-line title; any screen title over 16 letters does this, shorter ones stay beside Back). Call for Help on this screen is smaller (shorter, about 3/4 width) and a little lower under "Questions?" so it doesn't dominate. Website only.
+- app/sw.js CACHE is now sepa-tools-90
+- Version number is now ?v=0.27.124 on every page and the homepage footer reads v0.27.124
+
 ## v0.27.123 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): an "Official Tools" label over the OneSource Toolkit, matching "Informal Guides", and the green Call for Help bar at the bottom of the screen under a "Questions?" label. Website only.
 - app/sw.js CACHE is now sepa-tools-89

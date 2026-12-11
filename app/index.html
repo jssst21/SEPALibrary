@@ -186,6 +186,9 @@
   .subhead { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; min-height: 46px; }
   .subhead[hidden], .grid[hidden] { display: none; }
   .subhead h2 { flex: 1; margin: 0; font-size: 22px; text-align: center; padding-right: 74px; }
+  /* v0.27.124 (Sean, Dec 11): a long screen title (New Security Rules) sits on its own line under Back instead of wrapping */
+  .subhead.stack { flex-wrap: wrap; row-gap: 6px; margin-bottom: 18px; }
+  .subhead.stack h2 { flex-basis: 100%; padding-right: 0; }
   .sub-back { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 2px solid #fff; border-radius: 999px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
   .tile.beta em { position: absolute; top: 7px; right: 7px; padding: 1px 6px; border-radius: 999px; background: #ffd54a; color: #2a2420; font-size: 10px; font-style: normal; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
   /* v0.27.75 (Sean, Oct 26, 2026): LAUNCHER WITH SEVEN BUTTONS. Leadership has not cleared Shift Sign Up,
@@ -199,11 +202,16 @@
   .tile.parked { display: none; }
   /* v0.27.123 (Sean, Dec 11): New Security Rules: OneSource Toolkit centered on its own row, then an "Informal Guides" label over the three guides */
   #g-sec .sec-center { grid-column: 2; }
-  #g-sec .sec-label { grid-column: 1 / -1; margin: 6px 0 -2px; font-size: 18px; font-weight: 800; letter-spacing: .02em; text-align: center; color: #fff; }
+  /* v0.27.125 (Sean, Dec 11): section labels in small capitals with a divider line on each side, so they read as page breaks, not buttons */
+  #g-sec .sec-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin: 6px 0 -2px; font-size: 17px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #ffe0e4; }
+  #g-sec .sec-label::before, #g-sec .sec-label::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .45); }
+  /* v0.27.125: no title on the New Security Rules screen (the button that opens it already says so), just Back */
+  .subhead.notitle h2 { display: none; }
+  .subhead.notitle { margin-bottom: 8px; }
   #g-sec .sec-label:first-child { margin-top: 0; }
-  #g-sec .tile.help.wide { grid-column: 1 / -1; aspect-ratio: auto; height: 64px; flex-direction: row; gap: 10px; background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
-  #g-sec .tile.help.wide svg { width: 30px; height: 30px; stroke: #fff; }
-  #g-sec .tile.help.wide span { color: #fff; font-size: 19px; }
+  #g-sec .tile.help.wide { grid-column: 1 / -1; justify-self: center; width: 78%; margin-top: 8px; aspect-ratio: auto; height: 52px; flex-direction: row; gap: 8px; background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(10, 60, 25, .45); }
+  #g-sec .tile.help.wide svg { width: 24px; height: 24px; stroke: #fff; }
+  #g-sec .tile.help.wide span { color: #fff; font-size: 17px; }   /* v0.27.124: smaller and lower so it doesn't dominate */
   #g-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #g-main .tile { aspect-ratio: auto; height: 111px; }
   #g-main .tile span { font-size: 16.5px; }
@@ -447,7 +455,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.123"></script>
+<script src="../js/config.js?v=0.27.125"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -575,6 +583,8 @@
       var head = document.getElementById('sub-head'); head.hidden = !v[1];
       if (ann) ann.hidden = !!v[1];
       if (v[1]) { document.getElementById('sub-title').textContent = v[1]; document.getElementById('sub-back').setAttribute('href', v[2]); }
+      document.getElementById('sub-head').classList.toggle('stack', (v[1] || '').length > 16);   // v0.27.124: a long title goes on its own line under Back
+      document.getElementById('sub-head').classList.toggle('notitle', v[0] === 'g-sec');   // v0.27.125: no title on New Security Rules
     }
     function seen() { if (location.hash === '#events' && window.SEPAEventsSeen) window.SEPAEventsSeen(); }
     window.addEventListener('hashchange', function () { show(); seen(); }); show(); seen();
