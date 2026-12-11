@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.130 (Dec 11, 2026)
+- LOGO REMOVED everywhere on the site (Sean): leadership felt the red cross logo looked too much like a Red Cross endorsement and wants to keep the site and the Red Cross separate. Gone from the homepage and the top of every inside page (24 pages). No text name in its place. images/logo.png is no longer used but left in the folder.
+- Homepage on computers: the red panel's buttons now start at the top, level with the search bar, in the space the logo used. Inside pages: "Close this tab" stays on the right.
+- app/sw.js CACHE is now sepa-tools-96
+- Version number is now ?v=0.27.130 on every page and the homepage footer reads v0.27.130
+
 ## v0.27.129 (Dec 11, 2026)
 - SHARE SCREEN (Sean): red background like the rest of the launcher (was white). Under the QR code, two matching blue buttons: "Send the link to someone" (Text, AirDrop, email or WhatsApp) and "Use on a laptop" (opens get-app/laptop.html; Sean kept "Use" here), then "or go to sepalibrary.org/launcher". The lines under the buttons are larger and semi-bold so they read on their own. The shared message now says "open this link, then tap Put on your phone or laptop at the bottom."
 - WORDING (Sean): "install" replaced with "put on" wherever volunteers see it, since National has said no apps and "install" sounds like one. Launcher link: "Put on your phone or laptop". Get the Launcher buttons: "Put on Android / iPhone / Laptop". Page titles: "Put SEPA Tools on Android / iPhone / a Laptop". Steps that name the browser's own Install button keep that word.

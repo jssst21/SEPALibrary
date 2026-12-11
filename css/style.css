@@ -2199,3 +2199,9 @@ a.f-chip:hover { background: var(--bt); }
 /* v0.27.82: the Running log's new-entry box now sits under the entries, with a centered bold heading */
 .ev-log .ev-log-form { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .ev-log .ev-log-h { display: block; margin: 0 0 10px; font-size: 20px; font-weight: 800; text-align: center; color: var(--navy); }
+
+/* v0.27.130 (Sean, Dec 11): logo removed site-wide (leadership: too close to a Red Cross endorsement).
+   Homepage on computers: the red panel's buttons now start at the top, level with the search bar, in the space the logo card used.
+   Inside pages: "Close this tab" stays on the right now that it is alone in the top row. */
+@media (min-width: 900px) { .home-nav > .side { grid-row: 1 / span 5; margin-top: 0; } }
+.page-top > .back-link:only-child { margin-left: auto; }
