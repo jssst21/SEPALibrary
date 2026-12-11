@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.122 (Dec 11, 2026)
+- NEW SECURITY RULES (Sean): "Using" dropped: the tile reads "RC Care with Incomplete Info" and the page title "RC Care with Incomplete Information". Website only.
+- NEW SECURITY RULES LAYOUT (Sean): OneSource Toolkit centered on its own row, then an "Informal Guides" label over Acceptable Forms of ID, Nowhere to Go Tonight and RC Care with Incomplete Info.
+- app/sw.js CACHE is now sepa-tools-88
+- Version number is now ?v=0.27.122 on every page and the homepage footer reads v0.27.122
+
 ## v0.27.121 (Dec 11, 2026)
 - ONESOURCE TOOLKIT (Sean): back to one button. The OneSource Toolkit tile opens Red Cross's toolkit page https://onesource.redcross.org/page/18796 directly (no screen of its own). The Standard & Enhanced copy is parked: app/standard.html stays in the folder, unlinked, in case it is wanted again (its hidden tile sits in the unused #toolkit grid). Website only.
 - app/sw.js CACHE is now sepa-tools-87 (standard.html no longer saved on phones)
