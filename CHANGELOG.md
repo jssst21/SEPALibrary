@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.117 (Dec 11, 2026)
+- LAUNCHER (Sean): the line under SEPA Tools now reads "SEPA Disaster Action Team" (dropped "Red Cross"). Same change on the picture of the launcher on get-app/index.html. Website only.
+- app/sw.js CACHE is now sepa-tools-83
+- Version number is now ?v=0.27.117 on every page and the homepage footer reads v0.27.117
+
 ## v0.27.116 (Dec 8, 2026)
 - NEW SECURITY RULES (Sean): the "still in development" note now sits above each page's title. Website only.
 - app/sw.js CACHE is now sepa-tools-82
