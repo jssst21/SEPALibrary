@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.27.131 (Dec 11, 2026)
+- LAUNCHER (Sean): "Close this tab" on the Large Scene Reporting Tool and Reception Center start screens now goes back to the launcher main screen (app/) instead of the website homepage, which launcher users would not recognize. If the page was opened in its own tab it still just closes. Inside an event, "Back to current events" still returns to the Current Operations screen as before.
+- Onboarding (pages/new.html): "Close this tab" is now "Back" and goes to the launcher main screen. The Spanish page (new-es.html) matches ("Volver").
+- RULE (Sean): nothing a launcher user can reach should ever lead to the website; the website is just where the linked pages are built. The four Get the Launcher pages (get-app/) had "Close this tab" pointing at the website homepage; it is now "Back" and goes to the launcher main screen. Checked every page reachable from the launcher: no other links lead to the website (the parked Mass Care and Community buttons are hidden).
+- Same label everywhere (Sean agreed): the top link on the Large Scene and Reception start screens and on Onboarding now reads "Back" (Spanish: "Volver") and simply goes to the launcher main screen.
+- app/sw.js CACHE is now sepa-tools-97
+- Version number is now ?v=0.27.131 on every page and the homepage footer reads v0.27.131
+
 ## v0.27.130 (Dec 11, 2026)
 - LOGO REMOVED everywhere on the site (Sean): leadership felt the red cross logo looked too much like a Red Cross endorsement and wants to keep the site and the Red Cross separate. Gone from the homepage and the top of every inside page (24 pages). No text name in its place. images/logo.png is no longer used but left in the folder.
 - Homepage on computers: the red panel's buttons now start at the top, level with the search bar, in the space the logo used. Inside pages: "Close this tab" stays on the right.
