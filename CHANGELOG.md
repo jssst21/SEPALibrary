@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.119 (Dec 11, 2026)
+- OFFICIAL TOOLKIT (Sean): the Official Toolkit tile now opens its own screen (#toolkit) with two tiles: "OneSource Toolkit" (the Red Cross page https://onesource.redcross.org/page/18796, VC login) and "Standard & Enhanced", a new app-only page app/standard.html (noindex) that copies the OneSource DCS Task Sheet "Completing Standard Confirmations for Immediate Financial Assistance" (page 18929, published 12/7/2026) word for word, in our colors only (Sean: do not alter any text). Saved on the phone for a weak signal. Website only.
+- app/sw.js CACHE is now sepa-tools-85
+- Version number is now ?v=0.27.119 on every page and the homepage footer reads v0.27.119
+
 ## v0.27.118 (Dec 11, 2026)
 - NEW SECURITY RULES (Sean): fourth tile, "Official Toolkit", opens the Red Cross OneSource page https://onesource.redcross.org/page/18796 (volunteers sign in with their Volunteer Connection login). Order: Official Toolkit, Acceptable Forms of ID, Nowhere to Go Tonight, then Using RC Care with Incomplete Info on its own row. Website only.
 - app/sw.js CACHE is now sepa-tools-84
