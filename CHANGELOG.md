@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.27.129 (Dec 11, 2026)
+- SHARE SCREEN (Sean): red background like the rest of the launcher (was white). Under the QR code, two matching blue buttons: "Send the link to someone" (Text, AirDrop, email or WhatsApp) and "Use on a laptop" (opens get-app/laptop.html; Sean kept "Use" here), then "or go to sepalibrary.org/launcher". The lines under the buttons are larger and semi-bold so they read on their own. The shared message now says "open this link, then tap Put on your phone or laptop at the bottom."
+- WORDING (Sean): "install" replaced with "put on" wherever volunteers see it, since National has said no apps and "install" sounds like one. Launcher link: "Put on your phone or laptop". Get the Launcher buttons: "Put on Android / iPhone / Laptop". Page titles: "Put SEPA Tools on Android / iPhone / a Laptop". Steps that name the browser's own Install button keep that word.
+- Fixed: on narrow phones the iPhone install steps ran past the right edge of the white card (css/get-app.css).
+- Homepage launcher card now reads "Get the SEPA Tools Launcher for your phone or laptop!" (was "for your phone!").
+- Get the Launcher page: the phone picture now matches today's launcher (Announcements bar, Upcoming Events, New Security Rules, the six tools, green Call for Help), so "One icon, nine tools" is true again. "Free, no app store" removed and "No more hunting for apps" is now "No more hunting for links" (Sean: don't put the idea of apps in their heads).
+- Laptop page: yellow bars read "Laptop: Using Chrome or Edge (Windows or Mac)" and "Laptop: Using Safari (Mac)". "Don't see it?" is its own line with matching Chrome and Edge lines under it.
+- iPhone page: the "Older iPhone?" note is more prominent (pale yellow box, gold border, bold lead).
+- Launcher description (app/manifest.webmanifest) now lists Upcoming Events and New Security Rules too.
+- app/sw.js CACHE is now sepa-tools-95
+- Version number is now ?v=0.27.129 on every page and the homepage footer reads v0.27.129
+
 ## v0.27.128 (Dec 11, 2026)
 - LAPTOP INSTALL (Sean): new page get-app/laptop.html with steps for Chrome or Edge (Windows or Mac) and Safari on a Mac (File > Add to Dock), plus how to keep it in the Dock or taskbar and find it later. Firefox left out on purpose (it can't install web apps). Styles at the end of css/get-app.css.
 - Get the Launcher page: third "Install for Laptop" button next to Android and iPhone.

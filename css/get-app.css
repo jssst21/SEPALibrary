@@ -15,7 +15,7 @@
 .scr-grid div.p { background: #fdf3f4; }
 .scr-grid svg { width: 22px; height: 22px; fill: none; stroke: #ae273a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .scr-grid div.p svg { stroke: #1f3556; }
-/* v0.27.75: the phone picture matches the seven-button launcher (two across, Call for Help full width) */
+/* v0.27.75: the phone picture matches the launcher (two across, Call for Help full width). v0.27.129: now the nine-button launcher, see the end of this file */
 .scr-grid.scr-two { grid-template-columns: repeat(2, 1fr); }
 .scr-two div { aspect-ratio: auto; height: 62px; position: relative; font-size: 9.5px; }
 .scr-two div.help { grid-column: 1 / -1; height: 34px; flex-direction: row; gap: 6px; font-size: 10px; }
@@ -80,3 +80,19 @@
 .lt-inst svg { width: 22px; height: 22px; fill: none; stroke: #222; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lt-second { margin-top: 22px; }
 .lt-find { max-width: 720px; margin: 20px auto 0; color: #fff; font-size: 16px; text-align: center; line-height: 1.45; }
+
+/* v0.27.129: fix. On narrow phones the iPhone steps ran past the right edge of the white card (a no-wrap address-bar picture kept the grid column wide). */
+.inst2-body > *, .inst2-steps li > div { min-width: 0; }
+.ill .pill-b { overflow: hidden; }
+
+/* v0.27.129 (Sean, Dec 11): the phone picture matches today's launcher: Announcements bar, Upcoming Events and New Security Rules on top, solid green Call for Help */
+.scr-grid .scr-ann { grid-column: 1 / -1; aspect-ratio: auto; height: 28px; flex-direction: row; justify-content: flex-start; gap: 6px; padding: 0 10px; background: linear-gradient(180deg, #33548a, #182b48); color: #fff; border: 1.5px solid #fff; font-size: 10px; }
+.scr-grid .scr-ann svg { width: 14px; height: 14px; stroke: #fff; }
+.scr-two div.help { background: linear-gradient(180deg, #25a04a, #1a7d39); color: #fff; border: 1.5px solid #fff; }
+.scr-two div.help svg { stroke: #fff; }
+/* v0.27.129: laptop page "Don't see it?" as a heading line with Chrome and Edge on matching lines under it */
+.lt-alt { margin: 10px 0 0; font-size: 15px; color: #444; line-height: 1.45; }
+.lt-alt p { margin: 2px 0 0; }
+.lt-alt .lt-alt-h { margin: 0 0 2px; font-weight: 700; color: #2a2420; }
+/* v0.27.129: "Older iPhone?" note stands out more (pale yellow box, gold border) */
+.ip-old { background: #fff4cc; border: 2px solid #e8a400; border-left-width: 6px; font-size: 16px; line-height: 1.45; padding: 12px 14px; color: #2a2420; }
