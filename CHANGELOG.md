@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.132 (Dec 19, 2026)
+- LAUNCHER, New Security Rules screen (Sean): the OneSource Toolkit button is back to the same size as the three Informal Guides buttons (same width, icon and text size). It stays centered on its own row under Official Tools. Undoes the v0.27.126 enlargement.
+- app/sw.js CACHE is now sepa-tools-98
+- Version number is now ?v=0.27.132 on every page and the homepage footer reads v0.27.132
+
 ## v0.27.131 (Dec 11, 2026)
 - LAUNCHER (Sean): "Close this tab" on the Large Scene Reporting Tool and Reception Center start screens now goes back to the launcher main screen (app/) instead of the website homepage, which launcher users would not recognize. If the page was opened in its own tab it still just closes. Inside an event, "Back to current events" still returns to the Current Operations screen as before.
 - Onboarding (pages/new.html): "Close this tab" is now "Back" and goes to the launcher main screen. The Spanish page (new-es.html) matches ("Volver").
