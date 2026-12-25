@@ -39,6 +39,8 @@
  *   Shelters, Shelter Supervisors, Shelter Reports, Shelter Log, Shelters closed - the Daily Shelter
  *               Report (website v0.27.39). Appear by themselves. See DAILY SHELTER REPORT at the end.
  *               It uses the same lead and HQ logins as the Escalation and Reception Center forms.
+ *   Launcher Taps, Launcher Tap Totals - how often each launcher button is tapped (website v0.27.133).
+ *               Button names only, nothing about who tapped. See LAUNCHER TAP COUNTS at the end.
  *
  * Since website v0.27 the website's DOCUMENTS are not in the Sheet or on GitHub: they are in the Google
  * Drive folder "SEPA Library Files". See LIBRARY FILES at the end of this script.
@@ -172,7 +174,7 @@ function doGet(e) {
 // only READ (and the regular check-ins that send nothing new) now skip the line; anything that saves still waits.
 var NO_LOCK_ACTIONS = { escGet: 1, escList: 1, recGet: 1, recList: 1, recAsks: 1, recPing: 1, evLogGet: 1, evPhotoGet: 1,
   coOpen: 1, annAdminList: 1, evAdminList: 1, askList: 1, askStatus: 1, testStatus: 1, testLog: 1, paGet: 1,
-  evPhotoAdd: 1 };     // v0.27.69: a photo upload (slow, to Drive) never holds up saving data
+  evPhotoAdd: 1, tap: 1 };   // v0.27.133: a launcher tap count never waits behind saving data     // v0.27.69: a photo upload (slow, to Drive) never holds up saving data
 function needsLock_(d) {
   if (NO_LOCK_ACTIONS[d.action]) return false;
   // v0.27.81 (stress test Oct 27: 145 saves turned away as busy): escSync takes the lock ITSELF, only around reading
@@ -286,7 +288,8 @@ function doPost(e) {
       paDelete: paDelete_,
       testStatus: testStatus_,
       testLog: testLog_,
-      testSurvey: testSurvey_
+      testSurvey: testSurvey_,
+      tap: tap_               // v0.27.133: launcher tap counts (see LAUNCHER TAP COUNTS at the end)
     };
     var fn = actions[d.action || 'shiftSignup'];
     if (!fn) return json_({ ok: false, error: 'Unknown request.' });
@@ -3611,3 +3614,165 @@ function evRemove_(d) {
   sh.getRange(row, 5).setValue('YES');
   return { ok: true, items: evLive_() };
 }
+
+/* =========================================================
+   LAUNCHER TAP COUNTS (website v0.27.133, Sean Dec 25, 2026)
+   Each tap on a launcher button (and each call on the Call for Help page) adds one row to the
+   "Launcher Taps" tab: the date, the month and the button's name. NOTHING about the person or the
+   phone is sent or kept (no name, no device code, no location), so these are plain usage counts
+   to show leadership. The "Launcher Tap Totals" tab adds them up by button and month by itself.
+   Both tabs appear by themselves with the first tap. Delete rows on Launcher Taps to reset the counts.
+   ========================================================= */
+var TAP_HEADERS = ['Date', 'Month', 'Button'];
+function tap_(d) {
+  var b = clean_(escText_(d.b), 80).replace(/\s+/g, ' ');
+  if (!b) return { ok: true };
+  var ss = ss_(), sh = ss.getSheetByName('Launcher Taps');
+  if (!sh) {
+    makeTab_('Launcher Taps', TAP_HEADERS);
+    sh = ss.getSheetByName('Launcher Taps');
+    sh.getRange('A:C').setNumberFormat('@');      // dates stay text past row 1000 too, so the totals keep working
+    var tot = ss.getSheetByName('Launcher Tap Totals') || ss.insertSheet('Launcher Tap Totals');
+    tot.getRange('A1').setFormula("=QUERY('Launcher Taps'!B:C,\"select C, count(C) where C is not null group by C pivot B label C 'Button'\",1)");
+    tot.setFrozenRows(1); tot.setFrozenColumns(1); tot.getRange('1:1').setFontWeight('bold'); tot.setColumnWidth(1, 300);
+  }
+  var now = new Date();
+  // the ' in front keeps Sheets from turning them into dates, so the totals show months like 2026-12
+  sh.appendRow(["'" + Utilities.formatDate(now, tz_(), 'yyyy-MM-dd'), "'" + Utilities.formatDate(now, tz_(), 'yyyy-MM'), safe_(b)]);
+  return { ok: true };
+}
+
+/* =========================================================
+   WEEKLY LINK CHECK (website v0.27.133, Sean Dec 25, 2026)
+   Every Monday morning this opens the launcher and the pages it leads to, follows every link on them,
+   and also checks the links in Upcoming Events and Announcements. If any link is broken it emails the
+   address(es) in the Settings row "Email(s) for the weekly broken-link check". If everything works, no email.
+   TO TURN IT ON: in the Apps Script editor pick startLinkCheck in the function menu and press Run (once).
+   Google asks for permission to "connect to an external service": that is this check opening the links.
+   The first run adds the Settings row; type the email address(es) there. It runs one check straight away;
+   Executions (left side of the editor) shows "Checked N links" and anything broken.
+   TO TURN IT OFF: run stopLinkCheck, or leave the Settings row blank (it still checks, but emails nobody).
+   "Broken" means the page is gone (404/410), the server failed (500s except 503) or the address does not exist.
+   Pages that only ask for a sign-in (RC Care, Noggin, OneSource) or turn away robots count as working.
+   It cannot tell when a Volunteer Connection event was cancelled but its page still opens.
+   ========================================================= */
+var LC_EMAIL_LABEL = 'Email(s) for the weekly broken-link check (separate several with commas; blank = no email)';
+var LINK_CHECK_PAGES = [
+  'https://sepalibrary.org/app/', 'https://sepalibrary.org/app/help.html',
+  'https://sepalibrary.org/app/id.html', 'https://sepalibrary.org/app/nowhere.html', 'https://sepalibrary.org/app/rcincomplete.html',
+  'https://sepalibrary.org/pages/escalation.html', 'https://sepalibrary.org/pages/reception.html',
+  'https://sepalibrary.org/pages/new.html', 'https://sepalibrary.org/pages/new-es.html',
+  'https://sepalibrary.org/get-app/', 'https://sepalibrary.org/get-app/android.html',
+  'https://sepalibrary.org/get-app/iphone.html', 'https://sepalibrary.org/get-app/laptop.html'
+];
+function startLinkCheck() {
+  stopLinkCheck();
+  ScriptApp.newTrigger('linkCheck').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).inTimezone(tz_()).create();
+  linkCheck();
+}
+function stopLinkCheck() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'linkCheck') ScriptApp.deleteTrigger(t); });
+}
+function lcEmail_() {
+  var sh = tab_('Settings'), data = sh.getDataRange().getValues();
+  for (var i = 0; i < data.length; i++) if (String(data[i][0]).trim() === LC_EMAIL_LABEL) return String(data[i][1]).trim();
+  sh.appendRow([LC_EMAIL_LABEL, '']);
+  return '';
+}
+function lcFetch_(url) {
+  try {
+    var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true,
+      headers: { 'User-Agent': 'Mozilla/5.0 (SEPA Tools weekly link check)' } });
+    return { code: r.getResponseCode(), text: r.getContentText() };
+  } catch (err) {
+    return { code: 0, error: String(err.message || err).slice(0, 120) };
+  }
+}
+// 503 is left out: redcross.org answers Google's servers with 503 (robot block) even when the page works for people (found Dec 25)
+function lcBroken_(res) { return res.code === 0 || res.code === 404 || res.code === 410 || (res.code >= 500 && res.code !== 503); }
+function lcResolve_(href, page) {
+  href = href.replace(/&amp;/g, '&').trim();
+  if (/^https?:\/\//i.test(href)) return href.split('#')[0];
+  if (!href || /^(#|tel:|mailto:|sms:|javascript:|data:)/i.test(href)) return '';
+  var origin = page.match(/^https?:\/\/[^\/]+/)[0];
+  if (href.charAt(0) === '/') return (origin + href).split('#')[0];
+  var parts = (page.replace(/[^\/]*$/, '') + href).replace(origin, '').split('/'), out = [];
+  parts.forEach(function (p) { if (p === '..') out.pop(); else if (p !== '.') out.push(p); });
+  return (origin + out.join('/')).split('#')[0];
+}
+function linkCheck() {
+  var found = {}, broken = [];
+  function add(url, where) { if (url && !found[url]) found[url] = where; }
+  LINK_CHECK_PAGES.forEach(function (page) {
+    var res = lcFetch_(page);
+    if (lcBroken_(res)) { broken.push({ url: page, why: res.error || 'error ' + res.code, where: 'one of the launcher pages' }); return; }
+    var html = res.text.replace(/<link[^>]+rel\s*=\s*"(?:preconnect|dns-prefetch)"[^>]*>/gi, '');   // not real links
+    var re = /\b(?:href|src)\s*=\s*"([^"]+)"/gi, m;
+    while ((m = re.exec(html))) if (!/['\s+]|\.\.\./.test(m[1])) add(lcResolve_(m[1], page), page);   // skip links built in scripts
+  });
+  try { evLive_().forEach(function (x) { add(x.u, 'Upcoming Events: ' + x.n); }); } catch (e) {}
+  try { annLive_().forEach(function (a) { add(a.u, 'Announcements: ' + a.t); }); } catch (e) {}
+  var urls = Object.keys(found).filter(function (u) { return LINK_CHECK_PAGES.indexOf(u) < 0 && u.indexOf('script.google.com') < 0; });
+  urls.forEach(function (u) {
+    var res = lcFetch_(u);
+    if (lcBroken_(res)) broken.push({ url: u, why: res.error || 'error ' + res.code, where: found[u] });
+  });
+  var checked = urls.length + LINK_CHECK_PAGES.length, to = lcEmail_();
+  Logger.log('Checked ' + checked + ' links. Broken: ' + broken.length + (to ? '' : '. No email set in Settings, so no email is sent.'));
+  broken.forEach(function (b) { Logger.log(b.url + '  (' + b.why + ')  found on ' + b.where); });
+  if (broken.length && to) {
+    MailApp.sendEmail(to, 'SEPA Tools: ' + broken.length + ' broken link' + (broken.length > 1 ? 's' : ''),
+      'The weekly check of the SEPA Tools launcher found ' + broken.length + ' link' + (broken.length > 1 ? 's' : '') +
+      ' that did not open (' + checked + ' checked).\n\n' +
+      broken.map(function (b) { return b.url + '\n  Problem: ' + b.why + '\n  Found on: ' + b.where; }).join('\n\n') +
+      '\n\nThis email only comes when something is broken. To stop the weekly check, run stopLinkCheck in the Apps Script editor.');
+  }
+  return { checked: checked, broken: broken };
+}
+
+/* =========================================================
+   WEEKLY TAP-COUNT DIGEST (website v0.27.134, Sean Dec 25, 2026)
+   Every Monday at 8 AM an email lists how many times each launcher button was tapped in the last
+   7 days (most-used first), with the total and the month so far. It goes to the Settings row
+   "Email(s) for the weekly tap-count digest"; if that row is blank, to the broken-link check row.
+   TO TURN IT ON: run startTapDigest once (it also sends one digest straight away, so you can see it).
+   TO TURN IT OFF: run stopTapDigest.
+   ========================================================= */
+var TD_EMAIL_LABEL = 'Email(s) for the weekly tap-count digest (blank = same as the broken-link check)';
+function startTapDigest() {
+  stopTapDigest();
+  ScriptApp.newTrigger('tapDigest').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).inTimezone(tz_()).create();
+  tapDigest();
+}
+function stopTapDigest() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'tapDigest') ScriptApp.deleteTrigger(t); });
+}
+function tdEmail_() {
+  var sh = tab_('Settings'), data = sh.getDataRange().getValues(), own = null;
+  for (var i = 0; i < data.length; i++) if (String(data[i][0]).trim() === TD_EMAIL_LABEL) own = String(data[i][1]).trim();
+  if (own === null) sh.appendRow([TD_EMAIL_LABEL, '']);
+  return own || lcEmail_();
+}
+function tapDigest() {
+  var to = tdEmail_();
+  if (!to) { Logger.log('No email set in Settings, so no digest is sent.'); return; }
+  var sh = ss_().getSheetByName('Launcher Taps'), rows = sh ? sh.getDataRange().getValues().slice(1) : [];
+  var now = new Date(), from = Utilities.formatDate(new Date(now.getTime() - 7 * 864e5), tz_(), 'yyyy-MM-dd'),
+      upto = Utilities.formatDate(now, tz_(), 'yyyy-MM-dd'), month = Utilities.formatDate(now, tz_(), 'yyyy-MM');
+  var week = {}, nWeek = 0, nMonth = 0;
+  rows.forEach(function (r) {
+    var d = String(r[0]).replace(/^'/, ''), b = String(r[2]).trim();
+    if (!b) return;
+    if (d >= from && d < upto) { week[b] = (week[b] || 0) + 1; nWeek++; }
+    if (String(r[1]).replace(/^'/, '') === month) nMonth++;
+  });
+  var list = Object.keys(week).sort(function (a, b) { return week[b] - week[a] || (a < b ? -1 : 1); });
+  var body = 'SEPA Tools launcher taps, ' + from + ' to the end of yesterday\n\n' +
+    (list.length ? list.map(function (b) { return ('    ' + week[b]).slice(-5) + '   ' + b; }).join('\n') : '    No taps this week.') +
+    '\n\nTotal this week: ' + nWeek + '\nTotal so far this month: ' + nMonth +
+    '\n\nFull counts by month: the "Launcher Tap Totals" tab in the Sheet:\n' + ss_().getUrl() +
+    '\n\nCounts only: nothing about who tapped is kept. To stop this email, run stopTapDigest in the Apps Script editor.';
+  MailApp.sendEmail(to, 'SEPA Tools weekly taps: ' + nWeek + ' this week', body);
+  Logger.log('Digest sent: ' + nWeek + ' taps this week.');
+}
+
