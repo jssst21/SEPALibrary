@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.27.138 (Dec 29, 2026)
+- ONBOARDING IN SPANISH (Sean: "DAT Response Leader" on all onboarding materials): "líder de equipo (Team Leader)" is now "líder de respuesta de DAT (DAT Response Leader)" everywhere on pages/new-es.html (6 places). Website only.
+- ONBOARDING (Sean): step 4 on the English page now opens in bold with "Please note: DAT Response Fundamentals must be taken in person by field responders."
+- ONBOARDING GUIDES (Sean; not on GitHub, they live in Drive > Getting Started): the "SEPA Resource Library" red cross logo is gone from all 8 English guides and their 8 Spanish versions, with the headings moved to the left margin; "SEPA DAT Onboarding" is now "SEPA DAT Responder Onboarding" at the top and in every footer. "Team Leader" is now "DAT Response Leader" in How to Find your Assigned Trainings and DAT Member Expectations. How to Find your Assigned Trainings now says "Finding your courses can be confusing". It also has a new note between steps 3 and 4: "Please note: DAT Response Fundamentals must be taken in person. For all other courses, follow the steps below." Step 10 now says View Certificate means the coursework for the GAP is complete and there may be additional requirements (it used to say the GAP was earned). The "Why this guide" box, step 5, and the guide's description on both onboarding pages no longer say that finishing the courses earns the GAP. The DAT Pocket Guide keeps its official American Red Cross logo.
+- Onboarding page previews (images/onboarding and images/onboarding/es, 16 pictures) remade from the new guides, so the logo is gone there too.
+- app/sw.js CACHE is now sepa-tools-104
+- Version number is now ?v=0.27.138 on every page and the homepage footer reads v0.27.138
+
 ## v0.27.137 (Dec 29, 2026)
 - ONBOARDING (Sean): step 2 now reads "Receive a DAT Job Induction" (was "DAT Induction"), with a new second paragraph: after the Job Induction you are added to the shift schedule and start receiving requests to respond. English page only. Website only.
 - app/sw.js CACHE is now sepa-tools-103
