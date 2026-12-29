@@ -10,6 +10,7 @@ Do the numbered guides in order the first time.
 | **3 - Publish Website Changes (GitHub Desktop)** | Sends changes from your Mac to the live website | Every time something changes |
 | **4 - Back Up the Website Folder** | Makes an extra copy in iCloud | After big changes |
 | **5 - Manage Shift Signups and Forum Posts** | Day-to-day admin tasks in the Google Sheet | Ongoing |
+| **7 - Working on the Site with Claude** | Sets up a second maintainer to make changes with their own Claude (reads CLAUDE.md) | Once per new maintainer |
 
 ## Where things live
 

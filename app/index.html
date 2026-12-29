@@ -394,7 +394,7 @@
       </div>
       <form id="adm-add" novalidate hidden>
         <p class="lead">Shows at the top of everyone's Announcements list. Disappears by itself after 30 days.</p>
-        <label for="adm-name">Name of event</label><input id="adm-name" maxlength="120">
+        <label for="adm-name">What is the announcement?</label><input id="adm-name" maxlength="120">
         <label for="adm-url">Link (URL)</label><input id="adm-url" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://">
         <button class="adm-btn" type="submit">Post announcement</button>
       </form>
@@ -421,7 +421,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.133"></script>
+<script src="../js/config.js?v=0.27.134"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -679,7 +679,7 @@
     };
     $('adm-add').onsubmit = function (e) {
       e.preventDefault(); var b = this.querySelector('button');
-      if (!$('adm-name').value.trim()) return msg('Please type the name of the event.');
+      if (!$('adm-name').value.trim()) return msg('Please type the announcement.');
       b.disabled = true; msg('');
       call({ action: 'annAdd', token: tok(), title: $('adm-name').value, link: $('adm-url').value }).then(function (a) {
         b.disabled = false;
@@ -743,6 +743,6 @@
     };
   })();
 </script>
-<script src="tap.js?v=0.27.133"></script>   <!-- v0.27.133: anonymous tap counts (see tap.js) -->
+<script src="tap.js?v=0.27.134"></script>   <!-- v0.27.133: anonymous tap counts (see tap.js) -->
 </body>
 </html>

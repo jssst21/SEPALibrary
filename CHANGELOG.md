@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.27.134 (Dec 29, 2026)
+- LAUNCHER, Add announcement form (Sean): the first box now reads "What is the announcement?" instead of "Name of event", since announcements are not always events. The reminder for an empty box matches ("Please type the announcement."). The Add event form still says "Name of event". Website only.
+- LAUNCHER, Call for Help (Sean): the hotline card now reads "RC Care Hotline" instead of "Intake Hotline". Same number, 833-583-3115. The Nowhere to Go Tonight guide still says "Intake Hotline".
+- app/sw.js CACHE is now sepa-tools-100
+- Version number is now ?v=0.27.134 on every page and the homepage footer reads v0.27.134
+
+## Handoff files (Dec 25, 2026, no website change, no version bump)
+- CLAUDE.md (new, repo root): everything Claude needs to work on the site the way it has been done: what the launcher and tools are, the words to use, Sean's standing rules, how the pieces connect, the release and Google script routines, testing, secrets, and a "Current status" section to update with every release. No passwords in it (the repo is public).
+- Admin Guides/7 - Working on the Site with Claude.md (new): setting up a second maintainer (first: Mike Bradley): GitHub invite, GitHub Desktop, the SEPA admin Google account, first Claude session, and the every-time routine (pull first, mockup, push). Listed in the Admin Guides README.
+
 ## v0.27.133 (Dec 25, 2026)
 - Google script updated and deployed by Claude on Dec 25 (Apps Script Version 54; tested: a tap lands on Launcher Taps and shows on Launcher Tap Totals). Claude also added the Settings row for the link-check email (Sean's address) and ran startLinkCheck and startTapDigest, so both weekly emails are ON. Only the website push is left.
 - WEEKLY TAP-COUNT DIGEST (Sean, same day; labeled v0.27.134 in the script): every Monday at 8 AM an email lists the last 7 days' taps by button (most-used first), the week's total and the month so far, with a link to the Sheet. Goes to the Settings row "Email(s) for the weekly tap-count digest", or if that is blank to the link-check email. Turn off: run stopTapDigest.
