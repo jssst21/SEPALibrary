@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.135 (Dec 29, 2026)
+- LAUNCHER, Call for Help (Sean): Evan Holland's card removed. The list is now the RC Care Hotline, Debbie Tevlin, Marty Westermann, Michael Bradley and Irvin Diaz. He is still on the website's Contacts page. Website only.
+- app/sw.js CACHE is now sepa-tools-101
+- Version number is now ?v=0.27.135 on every page and the homepage footer reads v0.27.135
+
 ## v0.27.134 (Dec 29, 2026)
 - LAUNCHER, Add announcement form (Sean): the first box now reads "What is the announcement?" instead of "Name of event", since announcements are not always events. The reminder for an empty box matches ("Please type the announcement."). The Add event form still says "Name of event". Website only.
 - LAUNCHER, Call for Help (Sean): the hotline card now reads "RC Care Hotline" instead of "Intake Hotline". Same number, 833-583-3115. The Nowhere to Go Tonight guide still says "Intake Hotline".
