@@ -1,8 +1,13 @@
 # Changelog
 
+## v0.27.140 (Dec 29, 2026)
+- ONBOARDING: the two preview pictures for "What a Response Request Looks Like on Your Phone" (English and Spanish) are remade to match the new step 1 wording in the guide. Website only.
+- app/sw.js CACHE is now sepa-tools-106
+- Version number is now ?v=0.27.140 on every page and the homepage footer reads v0.27.140
+
 ## v0.27.139 (Dec 29, 2026)
 - ONBOARDING (Sean): the phone request guide is now called "What a Response Request Looks Like on Your Phone" (was "What a Request Looks Like on Your Phone") on the English page and in the guide itself. Spanish matches: "Cómo se ve una solicitud de respuesta en su teléfono". The file names in Drive are unchanged, because the page finds each guide by its file name.
-- In that guide, the box "Plain texts count too" is now "Informal requests count too" (Spanish: "Las solicitudes informales también cuentan"). Its text, and the closing box on page 2, now say to text the DO at the number in the message instead of replying (Sean: these still come from the automated system).
+- In that guide, the box "Plain texts count too" is now "Informal requests count too" (Spanish: "Las solicitudes informales también cuentan"). Its text, the closing box on page 2, and step 1 ("Requested: the first text") now say to copy the DO's number from the message and paste it into a new text instead of replying (Sean: these still come from the automated system).
 - Its two preview pictures are remade from the new guides.
 - app/sw.js CACHE is now sepa-tools-105
 - Version number is now ?v=0.27.139 on every page and the homepage footer reads v0.27.139
