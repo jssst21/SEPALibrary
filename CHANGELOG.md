@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.136 (Dec 29, 2026)
+- ONBOARDING (Sean): the heading now reads "Welcome Aboard, DAT Responders!" (was "Welcome Aboard!"). The Spanish page is unchanged. Website only.
+- ONBOARDING (Sean): "Team Leader" is now "DAT Response Leader" everywhere on the English page (6 places). The Spanish page and the "Team Leaders" section on Contacts are unchanged.
+- app/sw.js CACHE is now sepa-tools-102
+- Version number is now ?v=0.27.136 on every page and the homepage footer reads v0.27.136
+
 ## v0.27.135 (Dec 29, 2026)
 - LAUNCHER, Call for Help (Sean): Evan Holland's card removed. The list is now the RC Care Hotline, Debbie Tevlin, Marty Westermann, Michael Bradley and Irvin Diaz. He is still on the website's Contacts page. Website only.
 - app/sw.js CACHE is now sepa-tools-101
