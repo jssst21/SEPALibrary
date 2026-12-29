@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.137 (Dec 29, 2026)
+- ONBOARDING (Sean): step 2 now reads "Receive a DAT Job Induction" (was "DAT Induction"), with a new second paragraph: after the Job Induction you are added to the shift schedule and start receiving requests to respond. English page only. Website only.
+- app/sw.js CACHE is now sepa-tools-103
+- Version number is now ?v=0.27.137 on every page and the homepage footer reads v0.27.137
+
 ## v0.27.136 (Dec 29, 2026)
 - ONBOARDING (Sean): the heading now reads "Welcome Aboard, DAT Responders!" (was "Welcome Aboard!"). The Spanish page is unchanged. Website only.
 - ONBOARDING (Sean): "Team Leader" is now "DAT Response Leader" everywhere on the English page (6 places). The Spanish page and the "Team Leaders" section on Contacts are unchanged.
