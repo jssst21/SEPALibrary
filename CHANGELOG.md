@@ -1,6 +1,14 @@
 # Changelog
 
+## v0.27.141 (Dec 29, 2026)
+- ONBOARDING (Sean): "DAT Member Expectations" is now titled "DAT Response Member Expectations" on the English page and in the guide itself (Spanish: "Expectativas para miembros de respuesta de DAT"). The guide now says to meet initial training requirements within 45 days (was 90). It no longer lists public transportation as a way to get to scenes (Sean: not acceptable). The file names in Drive are unchanged, because the page finds each guide by its file name.
+- In the Noggin app guide, step 3, "Type:" is now bold on its own line next to the domain (Spanish too, where the domain box was covering part of the sentence). "Domain" is now "domain name" throughout that guide and in its description on both onboarding pages, and a note under the domain name says to save it somewhere else on your phone.
+- The Member Expectations and Noggin app preview pictures (English and Spanish) are remade to match.
+- app/sw.js CACHE is now sepa-tools-107
+- Version number is now ?v=0.27.141 on every page and the homepage footer reads v0.27.141
+
 ## v0.27.140 (Dec 29, 2026)
+- ONBOARDING GUIDE (Sean; not on GitHub, it lives in Drive > Getting Started): "What a Response Request Looks Like on Your Phone", English and Spanish. Step 1 now says to contact the DO by calling directly or by copying the DO's number into a new text; the "don't reply to this text" line is gone from step 1. Step 2 now says it may take the DO some time to get a team assembled, to wait 15 minutes or so and then reach out to the DO, to agree on a "time and rally point" (was "time and place"), and to tap On Scene on arriving at the rally point. Step 3's heading is now "On Scene: now your team is ready to help your clients". All 8 English guides replaced in Drive (same links), and the "Español" folder with its 10 guides added, Dec 29.
 - ONBOARDING: the two preview pictures for "What a Response Request Looks Like on Your Phone" (English and Spanish) are remade to match the new step 1 wording in the guide. Website only.
 - app/sw.js CACHE is now sepa-tools-106
 - Version number is now ?v=0.27.140 on every page and the homepage footer reads v0.27.140
