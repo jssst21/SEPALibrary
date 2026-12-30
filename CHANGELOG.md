@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.147 (Dec 29, 2026)
+- LAUNCHER, Acceptable Forms of ID (Sean): the green bar now reads "Standard Intake: Only when first responders are still on scene" and the navy bar "Enhanced Intake: If first responders are not on scene". Website only.
+- app/sw.js CACHE is now sepa-tools-113
+- Version number is now ?v=0.27.147 on every page and the homepage footer reads v0.27.147
+
 ## v0.27.146 (Dec 29, 2026)
 - RECEPTION CENTER TOOL (Sean): the running log's heading now reads "Reception Center Running Activity Log" (was "Running log"), on the intake page, the summary and the Excel download. The Large Scene Reporting Tool still says "Running log". Website only.
 - RECEPTION CENTER TOOL (Sean): a navy "Enter Client Information" section bar now sits between the log and question 1, "What's your name?" (same style as the Large Scene section bars). Question 1 now reads "What's your name? (ID Not Required)".
