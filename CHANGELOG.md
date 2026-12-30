@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.145 (Dec 29, 2026)
+- RECEPTION CENTER TOOL (Sean): the line under the title now reads "Intake form: 1 entry per displaced person or family/household." (was "one per displaced person or family"). Website only.
+- app/sw.js CACHE is now sepa-tools-111
+- Version number is now ?v=0.27.145 on every page and the homepage footer reads v0.27.145
+
 ## v0.27.144 (Dec 29, 2026)
 - LAUNCHER (Sean): the green button on the main screen now reads "Need help on a scene? Tap to call" (was "Call for Help"), on two lines. The phone picture on the Get the Launcher page matches. Same size and same page, so Share stays where it was. The small button on New Security Rules and the page itself still say "Call for Help".
 - TAP COUNTS: this button and Reception Center Tool are still counted under their old names ("Call for Help", "Reception Center"), so the totals carry on unbroken.
