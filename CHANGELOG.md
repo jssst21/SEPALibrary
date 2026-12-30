@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.150 (Dec 29, 2026)
+- LAUNCHER, Acceptable Forms of ID and Address Verification (Sean): the note under Enhanced Intake now reads "The following methods of verification are acceptable when response officials are NOT on scene and the event has no more than 10 households." (was "Only government ID is accepted."). Website only.
+- app/sw.js CACHE is now sepa-tools-116
+- Version number is now ?v=0.27.150 on every page and the homepage footer reads v0.27.150
+
 ## v0.27.149 (Dec 29, 2026)
 - LAUNCHER, Acceptable Forms of ID and Address Verification (Sean): new item under Standard Intake, after Official government ID: "Official property management tenant list" ("Must be an official printed list, not handwritten and not a landlord's verbal confirmation"). Below it, another new item: "Paper copy of mortgage, deed, lease, rental payments, recent utility bill, bank statement, vehicle insurance or registration, tax records or other official documents" (example: school, legal, etc.), dated within 60 days of the event. "Official mail, car registration, insurance card, utility bills" and "Copy of a lease or official tenant list from property management, recent rent payment receipt" are removed. "Online institutional ID" is now "Online institutional account", and its note reads "Responder must observe client logging on to their account on their own device". Website only.
 - app/sw.js CACHE is now sepa-tools-115
