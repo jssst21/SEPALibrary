@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.144 (Dec 29, 2026)
+- LAUNCHER (Sean): the green button on the main screen now reads "Need help on a scene? Tap to call" (was "Call for Help"), on two lines. The phone picture on the Get the Launcher page matches. Same size and same page, so Share stays where it was. The small button on New Security Rules and the page itself still say "Call for Help".
+- TAP COUNTS: this button and Reception Center Tool are still counted under their old names ("Call for Help", "Reception Center"), so the totals carry on unbroken.
+- app/sw.js CACHE is now sepa-tools-110
+- Version number is now ?v=0.27.144 on every page and the homepage footer reads v0.27.144
+
 ## v0.27.143 (Dec 29, 2026)
 - RECEPTION CENTER (Sean): the button now reads "Reception Center Tool" on the launcher, on the homepage quick launch strip, on the Mass Care page and in site search. The page itself and its link are unchanged. The strip's words sit slightly closer together on laptops so the longer name fits.
 - LARGE SCENE REPORTING TOOL (Sean): the line "Save for ARC staff turnover and SEPA Leadership briefings" under the title is removed.

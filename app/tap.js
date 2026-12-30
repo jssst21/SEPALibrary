@@ -11,6 +11,7 @@
       var b = a.querySelector('b'); if (!b) return '';
       return (a.closest('#ev-list') ? 'Upcoming event: ' : 'Announcement: ') + b.textContent;
     }
+    if (a.getAttribute('data-tap')) return a.getAttribute('data-tap');   // v0.27.144: a button whose words changed keeps its old name in the counts
     if (a.classList.contains('tile')) { var s = a.querySelector('span'); return s ? s.textContent : ''; }
     if (a.id === 'share-btn') return 'Share SEPA Tools';
     if (a.classList.contains('get-link')) return 'Put on your phone or laptop';
