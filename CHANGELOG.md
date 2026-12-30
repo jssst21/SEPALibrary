@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.151 (Dec 29, 2026)
+- LAUNCHER, Acceptable Forms of ID and Address Verification (Sean): the ID item under Enhanced Intake now matches Standard Intake word for word: "Official government ID", with "Physical document only, not a photo or copy" (was "Physical government ID"). "Official property management tenant list", with its printed-list note, is now under Enhanced Intake too. Website only.
+- app/sw.js CACHE is now sepa-tools-117
+- Version number is now ?v=0.27.151 on every page and the homepage footer reads v0.27.151
+
 ## v0.27.150 (Dec 29, 2026)
 - LAUNCHER, Acceptable Forms of ID and Address Verification (Sean): the note under Enhanced Intake now reads "The following methods of verification are acceptable when response officials are NOT on scene and the event has no more than 10 households." (was "Only government ID is accepted."). Website only.
 - app/sw.js CACHE is now sepa-tools-116
