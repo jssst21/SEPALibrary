@@ -2119,6 +2119,7 @@ a.f-chip:hover { background: var(--bt); }
 /* v0.27.72: Escalation worksheet in four numbered sections, questions in gray boxes */
 .esc-sec { display: flex; flex-direction: column; margin: 34px 0 10px; padding: 10px 14px; border-radius: 8px; background: var(--navy); color: #fff; font-family: inherit; font-size: 18px; font-weight: 700; line-height: 1.3; }
 #esc-form > .esc-sec:first-child, .esc-sec:first-child { margin-top: 6px; }
+.esc-sec.rec-sec { margin: 26px 0 14px; }   /* v0.27.146: "Enter Client Information" on the Reception Center intake */
 .esc-sec-n { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
 .esc-gbox { margin-top: 12px; padding: 4px 14px 16px; border: 1px solid #b9bfc9; border-radius: 10px; background: #eef0f3; }
 .esc-gbox .esc-people { margin-top: 14px; background: #fff; }

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.27.146 (Dec 29, 2026)
+- RECEPTION CENTER TOOL (Sean): the running log's heading now reads "Reception Center Running Activity Log" (was "Running log"), on the intake page, the summary and the Excel download. The Large Scene Reporting Tool still says "Running log". Website only.
+- RECEPTION CENTER TOOL (Sean): a navy "Enter Client Information" section bar now sits between the log and question 1, "What's your name?" (same style as the Large Scene section bars). Question 1 now reads "What's your name? (ID Not Required)".
+- RECEPTION CENTER TOOL (Sean): question 4 now reads "How many other people do you live with?" with "(This number does not include the client themselves)" under it (was "How many people do you live with, in total?"). So head counts stay right, the summary's people total adds 1 for the client on every intake, the running total under the boxes says "Total with the client", and the summary and Excel column "Adults" is now "Other adults". The Edit box matches. Intakes saved before this version counted the client in the boxes, so they would show 1 too many.
+- app/sw.js CACHE is now sepa-tools-112
+- Version number is now ?v=0.27.146 on every page and the homepage footer reads v0.27.146
+
 ## v0.27.145 (Dec 29, 2026)
 - RECEPTION CENTER TOOL (Sean): the line under the title now reads "Intake form: 1 entry per displaced person or family/household." (was "one per displaced person or family"). Website only.
 - app/sw.js CACHE is now sepa-tools-111

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=0.27.145">
+<link rel="stylesheet" href="../css/style.css?v=0.27.146">
 </head>
 <body class="home" data-ask-form="reception">
 
@@ -149,8 +149,9 @@
     <p class="rec-saved" id="rec-saved" role="status" hidden></p>
 
     <form class="esc-form rec-form" id="rec-form" novalidate>
+      <h2 class="esc-sec rec-sec">Enter Client Information</h2>     <!-- v0.27.146 (Sean): section break between the log and question 1 -->
       <div class="esc-q">
-        <label class="esc-label esc-bold" for="r_name">1. What's your name?</label>
+        <label class="esc-label esc-bold" for="r_name">1. What's your name? (ID Not Required)</label>
         <input class="esc-in" id="r_name" name="name" autocomplete="off" autocapitalize="words">
       </div>
       <div class="esc-q">
@@ -166,7 +167,8 @@
         <label><span class="esc-cap rec-capl">Is there someone else we can contact if we can't reach you? Name and number</span><input class="esc-in" id="r_alt" name="alt" autocomplete="off"></label>
       </div>
       <div class="esc-q">
-        <span class="esc-label esc-bold">4. How many people do you live with, in total?</span>
+        <span class="esc-label esc-bold">4. How many other people do you live with?</span>
+        <span class="esc-hint">(This number does not include the client themselves)</span>
         <div class="rec-pair">
           <label><span class="esc-cap">Adults</span><input class="esc-in rec-num" id="r_adults" name="adults" inputmode="numeric" autocomplete="off"></label>
           <label><span class="esc-cap">Children</span><input class="esc-in rec-num" id="r_children" name="children" inputmode="numeric" autocomplete="off"></label>
@@ -277,7 +279,8 @@
           <label><span class="esc-cap rec-capl">Someone else we can contact? Name and number</span><input class="esc-in" name="alt" autocomplete="off"></label>
         </div>
         <div class="esc-q">
-          <span class="esc-label esc-bold">4. How many people in total?</span>
+          <span class="esc-label esc-bold">4. How many other people do they live with?</span>
+          <span class="esc-hint">(This number does not include the client themselves)</span>
           <div class="rec-pair">
             <label><span class="esc-cap">Adults</span><input class="esc-in rec-num" name="adults" inputmode="numeric" autocomplete="off"></label>
             <label><span class="esc-cap">Children</span><input class="esc-in rec-num" name="children" inputmode="numeric" autocomplete="off"></label>
@@ -427,14 +430,14 @@
 
 </div>
 
-<script src="../js/config.js?v=0.27.145"></script>
-<script src="../js/test-log.js?v=0.27.145"></script>     <!-- v0.27.52: stress test logging, OFF unless the Sheet says ON -->
-<script src="../js/ask-lead.js?v=0.27.145"></script>
-<script src="../js/phone-format.js?v=0.27.145"></script>
-<script src="../js/view-bar.js?v=0.27.145"></script>
-<script src="../js/current-ops.js?v=0.27.145"></script>
-<script src="../js/event-log.js?v=0.27.145"></script>     <!-- v0.27.57: the Running log -->
-<script src="../js/reception.js?v=0.27.145"></script>
-<script src="../js/close-tab.js?v=0.27.145"></script>
+<script src="../js/config.js?v=0.27.146"></script>
+<script src="../js/test-log.js?v=0.27.146"></script>     <!-- v0.27.52: stress test logging, OFF unless the Sheet says ON -->
+<script src="../js/ask-lead.js?v=0.27.146"></script>
+<script src="../js/phone-format.js?v=0.27.146"></script>
+<script src="../js/view-bar.js?v=0.27.146"></script>
+<script src="../js/current-ops.js?v=0.27.146"></script>
+<script src="../js/event-log.js?v=0.27.146"></script>     <!-- v0.27.57: the Running log -->
+<script src="../js/reception.js?v=0.27.146"></script>
+<script src="../js/close-tab.js?v=0.27.146"></script>
 </body>
 </html>

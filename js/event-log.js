@@ -16,6 +16,7 @@
    The Google script side is the "RUNNING LOG ON THE ESCALATION AND RECEPTION CENTER FORMS" section. */
 (function () {
   var URL = (typeof SEPA_BACKEND_URL === 'string') ? SEPA_BACKEND_URL : '';
+  var REC_TITLE = 'Reception Center Running Activity Log';      // v0.27.146 (Sean): the Reception Center's own heading; Large Scene keeps "Running log"
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function call(data) {
@@ -67,7 +68,7 @@
     // ---- the box (the same markup as the Daily Shelter Report's Running log)
     var box = el('div', 'sr-box ev-log');
     box.innerHTML =
-      '<h2 class="sr-h">Running log</h2>' +
+      '<h2 class="sr-h">' + (o.form === 'rec' ? REC_TITLE : 'Running log') + '</h2>' +
       '<p class="esc-how">What happened, when. Each entry is stamped with the time and your name. Flagged issues stay in red at the top.</p>' +
       // v0.27.82 (Sean, Oct 28): the entries first, the box for a new entry under them (was the other way round)
       '<div class="sr-log-wrap" id="' + p + 'wrap"><ul class="sr-log" id="' + p + 'list"></ul></div>' +
@@ -355,8 +356,8 @@
   }
 
   // For Download for Excel: the log as CSV lines (q = the page's own cell quoting).
-  function csv(list, q) {
-    var out = ['', q('Running log'), 'Time,By,Entry,Flagged,Edited'];
+  function csv(list, q, form) {
+    var out = ['', q(form === 'rec' ? REC_TITLE : 'Running log'), 'Time,By,Entry,Flagged,Edited'];
     list.slice().sort(function (x, y) { return x.at < y.at ? -1 : x.at > y.at ? 1 : entryMs(x) - entryMs(y); }).forEach(function (e) {
       out.push([e.at, e.by, e.text || '(removed by HQ)', e.flag, e.edited].map(q).join(','));
     });

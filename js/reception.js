@@ -93,7 +93,7 @@
 
   // The summary's columns (also the Download file's columns).
   var COLS = [['saved', 'Time'], ['by', 'Responder'], ['name', 'Name'], ['address', 'Address'], ['unit', 'Unit'], ['dda', 'DDA'], ['phone', 'Phone'],
-    ['alt', 'Alternate contact'], ['adults', 'Adults'], ['children', 'Children'], ['pets', 'Pets'], ['pets_with', 'Pets with them'],
+    ['alt', 'Alternate contact'], ['adults', 'Other adults'], ['children', 'Children'], ['pets', 'Pets'], ['pets_with', 'Pets with them'],
     ['safe', 'Safe place tonight'], ['safe_where', 'Where'], ['shelter', 'Would stay in shelter'], ['needs', 'Immediate needs'], ['concerns', 'Other concerns']];
 
   // ---------------------------------------------------------------- which mode?
@@ -284,7 +284,7 @@
     });
     function total() {
       var a = num($('r_adults').value), c = num($('r_children').value);
-      $('rec-total').textContent = (a || c) ? 'Total: ' + (a + c) + ' ' + ((a + c) === 1 ? 'person' : 'people') : '';
+      $('rec-total').textContent = (a || c) ? 'Total with the client: ' + (a + c + 1) + ' people' : '';     // v0.27.146: the boxes no longer count the client
     }
     form.addEventListener('input', function () { total(); saveDraft(); });
 
@@ -591,7 +591,7 @@
       var items = r.items || [], t = totals(items), box = $('rec-totals'), tb = $('rec-table');
       box.innerHTML = '';
       box.appendChild(tile(t.hh, t.hh === 1 ? 'household' : 'households'));
-      box.appendChild(tile(t.adults + t.children, 'people (' + t.adults + ' adults, ' + t.children + ' children)'));
+      box.appendChild(tile(t.hh + t.adults + t.children, 'people (' + t.hh + (t.hh === 1 ? ' client, ' : ' clients, ') + t.adults + ' other adult' + (t.adults === 1 ? '' : 's') + ', ' + t.children + (t.children === 1 ? ' child)' : ' children)')));
       box.appendChild(tile(t.nosafe, 'no safe place tonight (or not sure)', true));
       box.appendChild(tile(t.shelter, 'would stay in a shelter' + (t.maybe ? ' (+' + t.maybe + ' maybe)' : ''), true));
       box.appendChild(tile(t.pets, 'households with pets'));
@@ -730,7 +730,7 @@
     });
     function eTotal() {
       var a = num(ef.elements.adults.value), c = num(ef.elements.children.value);
-      $('rec-edit-total').textContent = (a || c) ? 'Total: ' + (a + c) + ' ' + ((a + c) === 1 ? 'person' : 'people') : '';
+      $('rec-edit-total').textContent = (a || c) ? 'Total with the client: ' + (a + c + 1) + ' people' : '';     // v0.27.146: the boxes no longer count the client
     }
     ef.addEventListener('input', eTotal);
     function eErr(msg) { $('rec-edit-error').textContent = msg; $('rec-edit-error').hidden = !msg; }
@@ -838,7 +838,7 @@
       var cols = COLS.concat([['edited', 'Last edited'], ['edited_by', 'Edited by'], ['dda_set', 'DDA set'], ['dda_by', 'DDA set by']]);
       var lines = [cols.map(function (c) { return q(c[1]); }).join(',')];
       last.items.forEach(function (i) { lines.push(cols.map(function (c) { return q(i[c[0]]); }).join(',')); });
-      if (logApi) lines = lines.concat(SEPAEventLog.csv(logApi.rows(), q));     // v0.27.57: the Running log below the intakes
+      if (logApi) lines = lines.concat(SEPAEventLog.csv(logApi.rows(), q, 'rec'));     // v0.27.57: the Running log below the intakes
       var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
       var a = document.createElement('a'), d = new Date();
       a.href = window.URL.createObjectURL(blob);
