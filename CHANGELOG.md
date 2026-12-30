@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.27.148 (Dec 29, 2026)
+- LAUNCHER (Sean): the ID page is now titled "Acceptable Forms of ID and Address Verification" (was "Acceptable Forms of ID"). The button that opens it still says "Acceptable Forms of ID". Website only.
+- Same page (Sean): the note under Standard Intake now reads "The following methods of verification are acceptable only when response officials are still on scene and an event has no more than 10 households. The theory: the documents cannot have been created by AI in that time frame." (was "These are acceptable. The theory: they cannot ..."). "Only" is bold. "First responders" is now "response officials" everywhere on the page (both intake bars and the first item in the green list).
+- app/sw.js CACHE is now sepa-tools-114
+- Version number is now ?v=0.27.148 on every page and the homepage footer reads v0.27.148
+
 ## v0.27.147 (Dec 29, 2026)
 - LAUNCHER, Acceptable Forms of ID (Sean): the green bar now reads "Standard Intake: Only when first responders are still on scene" and the navy bar "Enhanced Intake: If first responders are not on scene". Website only.
 - app/sw.js CACHE is now sepa-tools-113
