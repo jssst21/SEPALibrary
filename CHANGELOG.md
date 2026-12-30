@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.27.143 (Dec 29, 2026)
+- RECEPTION CENTER (Sean): the button now reads "Reception Center Tool" on the launcher, on the homepage quick launch strip, on the Mass Care page and in site search. The page itself and its link are unchanged. The strip's words sit slightly closer together on laptops so the longer name fits.
+- LARGE SCENE REPORTING TOOL (Sean): the line "Save for ARC staff turnover and SEPA Leadership briefings" under the title is removed.
+- SPANISH ONBOARDING now matches the English page: new welcome heading, "DAT Job Induction" named in step 2 with the shift schedule paragraph, and the bold note that field responders must take DAT Response Fundamentals in person.
+- LAUNCHER, "Nowhere to Go Tonight" page: "Intake Hotline" is now "RC Care Hotline", like Call for Help. Same number.
+- GUIDES (in Drive, not on GitHub): How to Log In to RC Care, page 2: "Questions?" now says to start with your DAT Response Leader, and "RC Care Team" is one pink line (Spanish too). The phone request guide and the assigned trainings guide were rebuilt without hidden repeated text; they look the same. How to create an EWOK: Debbie Tevlin's email address is corrected.
+- app/sw.js CACHE is now sepa-tools-109
+- Version number is now ?v=0.27.143 on every page and the homepage footer reads v0.27.143
+
 ## v0.27.142 (Dec 29, 2026)
 - ONBOARDING GUIDE (Sean; not on GitHub, it lives in Drive > Getting Started): "What Information to Collect at a Scene" has a new line under the title: "The DAT supervisor will help you decide how to collect and share the pertinent information for each case." The Spanish guide has it too. Both are dated December 29, 2026.
 - Same guide, RC Respond DAT Responder Notes column (Sean): new "Include the following" box with the note format (Address/Unit, Client 1st Initial + Last, Case number, #A/#C/#P, DDA, IFA or R&R, RCH (Yes/No + ETA)), and the bullets now follow that order. IA is now IFA; dollar amounts, EFT/CAC and "or other" are gone; the bullets about potential clients and more than one case are gone; adjacent properties have their own section (use a separate DAT Responder Note). Spanish matches.

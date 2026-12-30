@@ -24,7 +24,7 @@ var SEPASearch = (function () {
     { t: 'Discussion Forums', u: 'pages/forums.html', d: 'Ask questions, share photos', k: 'forum forums discussion board post question photos' },
     { t: 'Contacts', u: 'pages/contacts.html', d: 'Find someone in the Red Cross', k: 'contacts contact phone email people who directory staff find someone' },
     { t: 'Large Scene Reporting Tool', u: 'pages/escalation.html', d: 'Incident worksheet for response leads (was the Escalation Form)', k: 'large scene reporting tool report escalation escalate worksheet incident response lead' },
-    { t: 'Reception Center Form', u: 'pages/reception.html', d: 'One intake per family at a reception center', k: 'reception center intake families evacuation evacuees' },
+    { t: 'Reception Center Tool', u: 'pages/reception.html', d: 'One intake per family at a reception center', k: 'reception center form intake families evacuation evacuees' },
     { t: 'RED Talks', u: 'pages/redtalks.html', d: 'Talks and recordings', k: 'red talks talk videos recordings' },
     { t: 'Volunteer Connection', u: 'https://volunteerconnection.redcross.org/', d: 'Red Cross login', k: 'vc volunteer connect connection calendar hours profile' },
     { t: 'RC Care', u: 'https://rccare.my.site.com/RCCare/login?ec=302&startURL=%2FRCCare%2Fs%2F', d: 'Red Cross login', k: 'rc care rccare casework case cases intake' },

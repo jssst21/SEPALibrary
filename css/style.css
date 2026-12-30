@@ -762,8 +762,8 @@ body.no-scroll { overflow: hidden; }
    smaller and closer together on narrower computer screens: 14px with 7px each side from 1,100 to
    1,279 pixels wide, and 15px with 8px each side from 1,280 to 1,439. Checked every 20 pixels from
    1,100 to 1,920 wide: never wider than the screen. If a link is removed, these lines can go. */
-@media (min-width: 1100px) and (max-width: 1279px) { .quick-btn { padding: 0 7px; font-size: 14px; } }
-@media (min-width: 1280px) and (max-width: 1439px) { .quick-btn { padding: 0 8px; font-size: 15px; } }
+@media (min-width: 1100px) and (max-width: 1279px) { .quick-btn { padding: 0 6px; font-size: 14px; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .quick-btn { padding: 0 6px; font-size: 15px; } }
 @media (min-width: 1440px) and (max-width: 1599px) { .quick-btn { padding: 0 11px; } }
 /* ---------- end of QUICK LAUNCH: NINE LINKS, THINNER STRIP ---------- */
 
@@ -884,7 +884,6 @@ body.page-red { background: var(--red); }
    The pale blue boxes are where people type. In the live view (?view=...) the same page is shown
    read only, and a box flashes yellow when its contents change.
    ========================================================= */
-.esc-save-for { margin: 10px 0 0; font-size: 14px; color: var(--ink-soft); }
 .esc-tools {
   margin-top: 16px; padding: 14px 16px; border-radius: 10px;
   background: #f4f7fc; border: 1px solid #c9d6e8;
