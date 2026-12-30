@@ -199,8 +199,8 @@
   #g-sec .tile.help.wide span { color: #fff; font-size: 17px; }   /* v0.27.124: smaller and lower so it doesn't dominate */
   /* v0.27.127 (Sean, Dec 11): option B. Gold section labels and lines so they pop on the red, a yellow "Always open a case" box at the top,
      and slightly tighter spacing so Share stays on screen without scrolling. */
-  #g-sec { gap: 13px; }
-  #g-sec .sec-label { margin: 8px 0 0; }   /* labels back to the v0.27.125 white (Sean disliked gold) */
+  #g-sec { gap: 9px 13px; }   /* v0.27.152: rows closer together so the longer yellow box does not push Share down */
+  #g-sec .sec-label { margin: 4px 0 0; }   /* labels back to the v0.27.125 white (Sean disliked gold) */
   #g-sec .tile.help.wide { margin-top: 6px; }
   #g-sec .sec-rule { grid-column: 1 / -1; padding: 9px 12px; border-radius: 14px; background: #ffd54a; color: #2a2420; box-shadow: 0 3px 8px rgba(60, 8, 16, .35); margin-bottom: 2px; }
   #g-sec .sec-rule b { display: block; text-align: center; font-size: 16px; }   /* title centered, no icon (Sean) */
@@ -311,7 +311,7 @@
   <!-- v0.27.97 (Sean, Dec 7): New Security Rules opens its own grid (#security). More tiles to come. -->
   <nav class="grid" id="g-sec" aria-label="New Security Rules" hidden>
     <!-- v0.27.127 (Sean, Dec 11): Always open a case, at the top -->
-    <div class="sec-rule"><b>Always open a case</b><p>No usable ID? Open the case anyway, skipping confirmations where needed. Follow-up verification teams can only help with ID once a case exists.</p></div>
+    <div class="sec-rule"><b>Always open a case</b><p>No usable ID? Open the case anyway, skipping confirmations where needed. RC Care contains an internal database search called GIACT, which may automatically be able to confirm your client's address and identity. If it can't, follow-up verification teams can help with ID, but only if a case already exists.</p></div>
     <p class="sec-label">Official Tools</p>
     <!-- v0.27.118 (Sean, Dec 11): OneSource Toolkit (named Official Toolkit until v0.27.120). Opens Red Cross's toolkit page on OneSource (VC login).
          v0.27.121: back to a direct link; the #toolkit grid below is parked and only holds the parked Standard & Enhanced copy. -->
@@ -421,7 +421,7 @@
       <button class="adm-link" id="adm-close" type="button">Close</button>
     </div>
   </div>
-<script src="../js/config.js?v=0.27.151"></script>
+<script src="../js/config.js?v=0.27.152"></script>
 <script>
   /* ANNOUNCEMENTS (v0.27.19). Read from the Google Sheet's Announcements tab (see sepa-backend.gs,
      ANNOUNCEMENTS). The last list is kept on the phone so the bar still works with a weak signal.
@@ -743,6 +743,6 @@
     };
   })();
 </script>
-<script src="tap.js?v=0.27.151"></script>   <!-- v0.27.133: anonymous tap counts (see tap.js) -->
+<script src="tap.js?v=0.27.152"></script>   <!-- v0.27.133: anonymous tap counts (see tap.js) -->
 </body>
 </html>

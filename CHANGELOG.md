@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.152 (Dec 29, 2026)
+- LAUNCHER, "Always open a case" box (Sean), on New Security Rules and all three guide pages: now reads "No usable ID? Open the case anyway, skipping confirmations where needed. RC Care contains an internal database search called GIACT, which may automatically be able to confirm your client's address and identity. If it can't, follow-up verification teams can help with ID, but only if a case already exists." The rows on New Security Rules sit slightly closer together so Share stays about where it was. Website only.
+- app/sw.js CACHE is now sepa-tools-118
+- Version number is now ?v=0.27.152 on every page and the homepage footer reads v0.27.152
+
 ## v0.27.151 (Dec 29, 2026)
 - LAUNCHER, Acceptable Forms of ID and Address Verification (Sean): the ID item under Enhanced Intake now matches Standard Intake word for word: "Official government ID", with "Physical document only, not a photo or copy" (was "Physical government ID"). "Official property management tenant list", with its printed-list note, is now under Enhanced Intake too. Website only.
 - app/sw.js CACHE is now sepa-tools-117
