@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.27.142 (Dec 29, 2026)
+- ONBOARDING GUIDE (Sean; not on GitHub, it lives in Drive > Getting Started): "What Information to Collect at a Scene" has a new line under the title: "The DAT supervisor will help you decide how to collect and share the pertinent information for each case." The Spanish guide has it too. Both are dated December 29, 2026.
+- Same guide, RC Respond DAT Responder Notes column (Sean): new "Include the following" box with the note format (Address/Unit, Client 1st Initial + Last, Case number, #A/#C/#P, DDA, IFA or R&R, RCH (Yes/No + ETA)), and the bullets now follow that order. IA is now IFA; dollar amounts, EFT/CAC and "or other" are gone; the bullets about potential clients and more than one case are gone; adjacent properties have their own section (use a separate DAT Responder Note). Spanish matches.
+- LIBRARY (Sean; in Drive > Response Guides and Forms): the DAT Responder Notes 2026.4.20 sheet now says IFA (Immediate Financial Assistance) instead of IA, to match the scene guide. Same file name and link.
+- How to Log In to RC Care guide (Sean): "Need help?" now says "Contact your DAT Response Leader for help in gaining your RC Care Intake Worker access." Spanish matches. That guide and the Noggin app guide are now dated December 29, 2026.
+- The preview pictures for these three guides (English and Spanish) are remade to match.
+- app/sw.js CACHE is now sepa-tools-108
+- Version number is now ?v=0.27.142 on every page and the homepage footer reads v0.27.142
+
 ## v0.27.141 (Dec 29, 2026)
 - ONBOARDING (Sean): "DAT Member Expectations" is now titled "DAT Response Member Expectations" on the English page and in the guide itself (Spanish: "Expectativas para miembros de respuesta de DAT"). The guide now says to meet initial training requirements within 45 days (was 90). It no longer lists public transportation as a way to get to scenes (Sean: not acceptable). The file names in Drive are unchanged, because the page finds each guide by its file name.
 - In the Noggin app guide, step 3, "Type:" is now bold on its own line next to the domain (Spanish too, where the domain box was covering part of the sentence). "Domain" is now "domain name" throughout that guide and in its description on both onboarding pages, and a note under the domain name says to save it somewhere else on your phone.
