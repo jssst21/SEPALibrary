@@ -2205,3 +2205,8 @@ a.f-chip:hover { background: var(--bt); }
    Inside pages: "Close this tab" stays on the right now that it is alone in the top row. */
 @media (min-width: 900px) { .home-nav > .side { grid-row: 1 / span 5; margin-top: 0; } }
 .page-top > .back-link:only-child { margin-left: auto; }
+
+/* v0.27.153 (Sean, Jan 1, 2027): Onboarding's "Want to practice opening cases? Go to the Sandboxes" line, under English | Español */
+.onb-practice { display: block; max-width: 620px; margin: 14px auto 0; padding: 11px 16px; border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: 999px; color: #fff; text-align: center; font-size: 16px; text-decoration: none; background: rgba(255, 255, 255, .10); }
+.onb-practice b { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

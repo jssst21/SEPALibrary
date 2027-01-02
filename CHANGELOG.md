@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.27.153 (Jan 1, 2027)
+- LAUNCHER (Sean): the Sandboxes button on the main screen is now "Red Cross House Flyer" (house-and-heart icon). It opens the library's "Beautiful Red Cross House Flyer.pdf" on Google Drive. Still eight buttons, two across; Share stays on screen.
+- SANDBOXES MOVED INTO ONBOARDING (Sean): a line under English | Español on Onboarding reads "Want to practice opening cases? Go to the Sandboxes" (Spanish page: "¿Quiere practicar cómo abrir casos? Vaya a los Sandboxes") and opens the launcher's Sandboxes screen with the three practice buttons. Its Back now returns to the Onboarding page it came from (the Spanish one if that is where they were), not the launcher main screen.
+- Get the Launcher phone picture: Sandboxes replaced by Red Cross House Flyer. "One icon, nine tools" is still right.
+- app/sw.js CACHE is now sepa-tools-119
+- Version number is now ?v=0.27.153 on every page and the homepage footer reads v0.27.153
+
 ## Google script only (Jan 1, 2027, no website change, no version bump; script labeled v0.27.153)
 - AUTO-DELETE BACK ON (Sean) for the Large Scene Reporting Tool and the Reception Center. New switches AUTO_DELETE_ESC and AUTO_DELETE_REC are true; AUTO_DELETE (parked Daily Shelter Report and Offline SCIA) stays false. A Large Scene worksheet with no changes for 5 days moves to "Escalations cleared"; a reception center and its intakes are deleted 5 days after the last intake. Runs when phones use the forms and nightly at 3 AM (startAutoDelete re-run).
 - Sean chose to turn it on at once, knowing the old demo events would go. First pass run by Claude: cleared Mike Bradley's table, Sharon Hill Apartments and VS test realm (now in "Escalations cleared"); deleted the Demonstration reception center (7 demo intakes). George and Fred (Dec 28), Testy, Trsty and Ascension Manor follow once they pass 5 days.
