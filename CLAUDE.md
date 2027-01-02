@@ -72,8 +72,11 @@ These were decided by Sean over many sessions. Do not undo one without asking th
   Do not add friction, and do not remove the logins either.
 - Signal at scenes is often spotty. Do not redesign how saving works; the simplest, least invasive fix
   wins. The stress tests (Oct 21 and 27, 2026) are documented in CHANGELOG.md.
-- Auto-delete of event data is OFF on purpose so demo events survive for meetings. When the forms go
-  live, ask the maintainer: "This is going live now. Should I turn the auto-delete back on?"
+- Auto-delete is ON for the Large Scene and Reception tools since Jan 1, 2027 (AUTO_DELETE_ESC and
+  AUTO_DELETE_REC in the script): a worksheet with no changes for 5 days is cleared to "Escalations cleared",
+  a reception center is deleted 5 days after its last intake, checked as phones use the forms and every
+  night at 3 AM. AUTO_DELETE (the parked Daily Shelter Report and Offline SCIA) is still OFF; ask the
+  maintainer before turning it on. Events kept for demos must be touched within 5 days or they go.
 
 **Working style**
 - **Mockups first, always**, for anything visual. Render the current screen and the proposed screen,
@@ -163,9 +166,9 @@ The website can be pushed any time; the script must be deployed BEFORE a website
 
 ## 9. Current status (update this section with every release)
 
-- Last version: v0.27.152 (Dec 29, 2026). Apps Script deployment: Version 54.
+- Last version: v0.27.152 (Dec 29, 2026). Apps Script deployment: Version 55 (auto-delete on, Jan 1, 2027).
 - Live: launcher with tap counts, weekly link check and tap digest; Large Scene and Reception tools (demo data).
-- Waiting: auto-delete back on when the forms go live; password change when the forms go live;
+- Waiting: password change now that the forms are live;
   move the domain off GoDaddy (Admin Guides/6).
 - Parked until leadership clears them: Shift Sign Up, Mass Care, Community, Daily Shelter Report, Beta Tests.
 - Maintainers: Sean Snyder (owner). Mike Bradley being added (Admin Guides/7).

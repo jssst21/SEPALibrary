@@ -1,5 +1,10 @@
 # Changelog
 
+## Google script only (Jan 1, 2027, no website change, no version bump; script labeled v0.27.153)
+- AUTO-DELETE BACK ON (Sean) for the Large Scene Reporting Tool and the Reception Center. New switches AUTO_DELETE_ESC and AUTO_DELETE_REC are true; AUTO_DELETE (parked Daily Shelter Report and Offline SCIA) stays false. A Large Scene worksheet with no changes for 5 days moves to "Escalations cleared"; a reception center and its intakes are deleted 5 days after the last intake. Runs when phones use the forms and nightly at 3 AM (startAutoDelete re-run).
+- Sean chose to turn it on at once, knowing the old demo events would go. First pass run by Claude: cleared Mike Bradley's table, Sharon Hill Apartments and VS test realm (now in "Escalations cleared"); deleted the Demonstration reception center (7 demo intakes). George and Fred (Dec 28), Testy, Trsty and Ascension Manor follow once they pass 5 days.
+- Deployed as Apps Script Version 55 (revert = Version 54).
+
 ## v0.27.152 (Dec 29, 2026)
 - LAUNCHER, "Always open a case" box (Sean), on New Security Rules and all three guide pages: now reads "No usable ID? Open the case anyway, skipping confirmations where needed. RC Care contains an internal database search called GIACT, which may automatically be able to confirm your client's address and identity. If it can't, follow-up verification teams can help with ID, but only if a case already exists." The rows on New Security Rules sit slightly closer together so Share stays about where it was. Website only.
 - app/sw.js CACHE is now sepa-tools-118

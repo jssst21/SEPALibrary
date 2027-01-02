@@ -923,8 +923,13 @@ var ESC_META = '#';
 /* AUTO DELETE SWITCH (website v0.27.49, Sean Oct 17, 2026): OFF while the forms are being shown in meetings
    over several days, so the demo events stay. Nothing is erased by itself (Escalation, Reception Center,
    Daily Shelter Report with its 6409s, Offline SCIA) until this is true again. Manual erasing still works
-   (Clear, Close shelter, "Entered into SCIA"). Turn back on before the forms go live (see WHERE WE LEFT OFF). */
+   (Clear, Close shelter, "Entered into SCIA"). Turn back on before the forms go live (see WHERE WE LEFT OFF).
+   v0.27.153 (Sean, Jan 1, 2027): ON again for the two approved tools, the Large Scene Reporting Tool
+   (AUTO_DELETE_ESC) and the Reception Center (AUTO_DELETE_REC). AUTO_DELETE still covers the parked
+   Daily Shelter Report and Offline SCIA, and stays off until those are cleared for use. */
 var AUTO_DELETE = false;
+var AUTO_DELETE_ESC = true;
+var AUTO_DELETE_REC = true;
 
 function escTab_() { makeTab_('Escalations', ESC_HEADERS); return tab_('Escalations'); }
 function escClearedTab_() { makeTab_('Escalations cleared', ESC_HEADERS.concat(['Cleared'])); return tab_('Escalations cleared'); }
@@ -1227,7 +1232,7 @@ function escClearRow_(sh, row, id, how) {
    every 10 minutes, when someone opens a worksheet, the Scene Summary or the list. */
 var ESC_KEEP_DAYS = 5;
 function escPurge_(force) {
-  if (!AUTO_DELETE) return;     // v0.27.49: off for the demos
+  if (!AUTO_DELETE_ESC) return;     // v0.27.153: on (was AUTO_DELETE, off for the demos since v0.27.49)
   var cache = CacheService.getScriptCache();
   if (!force && cache.get('escPurged')) return;
   cache.put('escPurged', '1', 600);
@@ -1310,7 +1315,7 @@ function recDelete_(id, how) {
 
 /* The 5-day automatic delete. Also removes intakes whose center is gone (a row deleted by hand). */
 function recPurge_(force) {
-  if (!AUTO_DELETE) return;     // v0.27.49: off for the demos
+  if (!AUTO_DELETE_REC) return;     // v0.27.153: on (was AUTO_DELETE, off for the demos since v0.27.49)
   // v0.27.32: at most once every 10 minutes (it is now also run when phones check in); the nightly run always goes
   var cache = CacheService.getScriptCache();
   if (!force && cache.get('recPurged')) return;
