@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.27.154 (Jan 1, 2027)
+- TAP COUNTS (Sean): the "Go to the Sandboxes" line on both Onboarding pages is now counted, as "Sandboxes", so it continues the old launcher button's row in Launcher Tap Totals and shows whether people still find the sandboxes now they are inside Onboarding. Onboarding (new.html, new-es.html) now loads app/tap.js; nothing else on those pages is counted.
+- app/sw.js CACHE is now sepa-tools-120
+- Version number is now ?v=0.27.154 on every page and the homepage footer reads v0.27.154
+
 ## v0.27.153 (Jan 1, 2027)
 - LAUNCHER (Sean): the Sandboxes button on the main screen is now "Red Cross House Flyer" (house-and-heart icon). It opens the library's "Beautiful Red Cross House Flyer.pdf" on Google Drive. Still eight buttons, two across; Share stays on screen.
 - SANDBOXES MOVED INTO ONBOARDING (Sean): a line under English | Español on Onboarding reads "Want to practice opening cases? Go to the Sandboxes" (Spanish page: "¿Quiere practicar cómo abrir casos? Vaya a los Sandboxes") and opens the launcher's Sandboxes screen with the three practice buttons. Its Back now returns to the Onboarding page it came from (the Spanish one if that is where they were), not the launcher main screen.

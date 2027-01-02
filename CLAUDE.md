@@ -166,7 +166,7 @@ The website can be pushed any time; the script must be deployed BEFORE a website
 
 ## 9. Current status (update this section with every release)
 
-- Last version: v0.27.153 (Jan 1, 2027). Apps Script deployment: Version 55 (auto-delete on, Jan 1, 2027).
+- Last version: v0.27.154 (Jan 1, 2027). Apps Script deployment: Version 55 (auto-delete on, Jan 1, 2027).
 - Live: launcher with tap counts, weekly link check and tap digest; Large Scene and Reception tools (demo data).
 - Waiting: password change now that the forms are live;
   move the domain off GoDaddy (Admin Guides/6).

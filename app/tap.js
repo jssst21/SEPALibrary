@@ -25,9 +25,10 @@
     try { fetch(url, { method: 'POST', body: body, mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
   }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.tile, a.person, a.ann-item, #share-btn, .get-link, #ann-bar');
+    var a = e.target.closest && e.target.closest('a.tile, a.person, a.ann-item, #share-btn, .get-link, #ann-bar, a.onb-practice');
     if (!a || a.classList.contains('soon')) return;
     if (a.id === 'ann-bar' && !document.getElementById('ann-list').hidden) return;   // closing the list is not a tap
+    // v0.27.154: also loaded on the two Onboarding pages, where only the "Go to the Sandboxes" line (a.onb-practice, data-tap="Sandboxes") counts
     send(label(a));
   }, true);
 })();
